@@ -1742,30 +1742,30 @@
         padding: 4px 0;
       }
 
-      /* Mobile Sticky Vertical-to-Horizontal Sunrise-to-Sunset Carousel */
+      /* Mobile Sticky Vertical-to-Horizontal Sunrise-to-Sunset Carousel (immune to WeChat bottom bar resize) */
       .gain-section {
-        padding: 24px 0 56px;
+        padding: 20px 0 56px;
       }
       .gain-sticky {
         position: -webkit-sticky;
         position: sticky;
         top: 0;
-        height: 100svh;
-        min-height: 600px;
-        padding: 70px 0 78px;
-        justify-content: center;
+        height: 100vh;
+        min-height: 620px;
+        padding: 68px 0 82px;
+        justify-content: flex-start;
         overflow: hidden;
       }
       .gain-header-block {
         margin-bottom: 12px;
       }
       .gain-header-block .section-title {
-        font-size: 1.5rem;
-        margin-bottom: 6px;
+        font-size: 1.48rem;
+        margin-bottom: 4px;
       }
       .gain-header-block .section-intro {
-        font-size: 0.875rem;
-        line-height: 1.5;
+        font-size: 0.85rem;
+        line-height: 1.48;
       }
       .gain-viewport {
         overflow: hidden;
@@ -1776,11 +1776,12 @@
         padding-right: 18px;
         gap: 14px;
       }
+      /* Fixed pixel height prevents card shrinking when iOS WeChat bottom bar pops open on scroll-up */
       .gain-pano-card {
         width: 80vw;
         max-width: 328px;
-        height: min(444px, 56svh);
-        min-height: 398px;
+        height: 420px;
+        min-height: 420px;
       }
       .gain-pano-top {
         padding: 20px 20px 0;
@@ -1789,21 +1790,21 @@
         margin-bottom: 6px;
       }
       .gain-pano-title {
-        font-size: 1.42rem;
+        font-size: 1.4rem;
         line-height: 1.2;
       }
       .gain-pano-bottom {
-        padding: 22px 20px 20px;
+        padding: 20px 20px 20px;
       }
       .gain-pano-desc {
         font-size: 0.84rem;
-        line-height: 1.54;
+        line-height: 1.5;
       }
       .gain-pano-extra {
         margin-top: 8px;
         padding-top: 8px;
         font-size: 0.8125rem;
-        line-height: 1.48;
+        line-height: 1.46;
       }
       .gain-mobile-dots {
         display: flex;
@@ -2759,8 +2760,8 @@
         'gain.g5Title': 'Project certificate',
         'gain.g5Desc': 'Qualified members receive an official project participation or practical experience certificate based on actual contribution.',
         'gain.g6Title': 'China startup ecosystem',
-        'gain.g6Desc': 'Work inside a local Chinese venture, understand China’s digital economy and AI landscape, and gain firsthand startup experience.',
-        'gain.g6Extra': 'For students considering launching a startup in China later, our team also shares policy guidance and application channel info.',
+        'gain.g6Desc': 'Work inside a Chinese venture, explore China’s digital economy and AI industry, and build firsthand startup experience.',
+        'gain.g6Extra': 'For future founders in China, we also share startup policy guidance and application channels.',
         'gain.note': 'Note: Academic credits, internship certificates, and other support follow university regulations, actual participation, and official review. Startup and visa policies follow government approvals; joining the team does not automatically confer visa eligibility.',
 
         'expect.title': 'What we expect',
@@ -3455,18 +3456,27 @@
         section.style.setProperty('--gain-scrim-alpha', lerp(s0.scrim, s1.scrim, t).toFixed(3));
       }
 
-      function measureRunway() {
-        const isMobile = window.innerWidth <= 768;
+      let lastViewportW = window.innerWidth;
+      let lockedViewportH = window.innerHeight;
+
+      function measureRunway(force) {
+        const curW = window.innerWidth;
+        const isMobile = curW <= 768;
+        // Ignore vertical-only resize jitter from iOS WeChat bottom bar popping in/out on scroll-up
+        if (!force && isMobile && Math.abs(curW - lastViewportW) < 2) {
+          return;
+        }
+        lastViewportW = curW;
+        lockedViewportH = window.innerHeight;
         maxScrollX = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        // Compact ratio on mobile (0.85) so 2-3 thumb swipes smoothly traverse all 6 cards
         const scrollRatio = isMobile ? 0.85 : 1.12;
-        runway.style.height = `${Math.round(window.innerHeight + Math.max(460, maxScrollX * scrollRatio))}px`;
+        runway.style.height = `${Math.round(lockedViewportH + Math.max(460, maxScrollX * scrollRatio))}px`;
         computeScrollTarget();
       }
 
       function computeScrollTarget() {
         const rect = runway.getBoundingClientRect();
-        const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+        const scrollable = Math.max(1, runway.offsetHeight - lockedViewportH);
         targetP = Math.max(0, Math.min(1, -rect.top / scrollable));
         if (!rafId) rafId = requestAnimationFrame(animateScroll);
       }
@@ -3485,15 +3495,15 @@
           const idx = Number(dot.dataset.idx || 0);
           const frac = idx / Math.max(1, mobileDots.length - 1);
           const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
-          const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+          const scrollable = Math.max(1, runway.offsetHeight - lockedViewportH);
           window.scrollTo({ top: runwayTop + frac * scrollable, behavior: 'smooth' });
         });
       });
 
       window.addEventListener('scroll', computeScrollTarget, { passive: true });
-      window.addEventListener('resize', measureRunway);
+      window.addEventListener('resize', () => measureRunway(false));
 
-      measureRunway();
+      measureRunway(true);
       renderDayCycle(0);
       syncMobileDots(0);
     }
