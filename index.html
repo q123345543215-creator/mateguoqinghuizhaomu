@@ -1,0 +1,3365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#117660" />
+  <title>国青汇 AI 创新团队招募 · Mate Guoqinghui</title>
+  <meta name="description" content="国青汇 AI 创新团队面向黑龙江大学在读国际学生招募成员，让 AI 创意落地，让国际视野连接未来。" />
+
+  <!-- Strictly 2 font families: Manrope (+ Noto Sans SC fallback) for all UI/body + Anton for poster accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Architectural Light-Emerald Palette (Derived from Mate 国青汇 Mini-Program) */
+      --bg-canvas: #F5F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #EBF1ED;
+      --bg-deep: #0D201B;
+
+      --accent: #117660;
+      --accent-hover: #0C5C4B;
+      --accent-soft: #E4F2EC;
+
+      --ink-primary: #121D19;
+      --ink-muted: #4C5F58;
+      --ink-inverse: #F4F9F6;
+
+      --line: rgba(18, 29, 25, 0.11);
+      --line-strong: rgba(17, 118, 96, 0.26);
+
+      /* Strictly 2 font families (no 3rd monospace font; tabular-nums used for indices) */
+      --font-sans: 'Manrope', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      --font-poster: 'Anton', 'Manrope', 'Noto Sans SC', sans-serif;
+
+      /* Strictly 3 body font sizes below the hero */
+      --text-heading: clamp(1.75rem, 3.1vw, 2.4rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --container-max: 1160px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.7;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.lang-switching [data-i18n] {
+      opacity: 0.35;
+    }
+
+    [data-i18n] {
+      transition: opacity 0.18s var(--ease-out);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ============================================================
+       BORDERLESS TOP HEADER (Bleeds to y = 0, separates cleanly on scroll)
+    ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 18px 0;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), padding 0.22s var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      padding: 12px 0;
+      background: rgba(245, 247, 244, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand__logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    /* Brand wordmark intentionally stronger than menu links */
+    .brand__wordmark {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink-primary);
+    }
+
+    /* Connected interactive segmented toggle (the only pill control in header) */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       01. FULL-BLEED MONUMENTAL HERO (y = 0, PixelBlast Living Canvas)
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 92dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 132px 0 88px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 18%, rgba(17, 118, 96, 0.08), transparent 72%),
+        var(--bg-canvas);
+    }
+
+    .pixel-blast-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pixel-blast--hero {
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 75%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 75%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Monumental display H1 — architectural scale, tight tracking, zero pre-heading kicker */
+    .hero-title {
+      font-size: clamp(2.75rem, 6.6vw, 5.45rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      max-width: 16ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-title__accent {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 14px;
+    }
+
+    .hero-audience {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 36px;
+    }
+
+    /* Single clear primary CTA button (no secondary button wall) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary svg {
+      transition: transform 0.18s var(--ease-out);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ============================================================
+       SHARED SECTION DISCIPLINE (Direct H2, 3 Body Sizes, Hairline Rhythm)
+    ============================================================ */
+    section {
+      padding: 96px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin-bottom: 48px;
+    }
+
+    /* ============================================================
+       02. ABOUT US — GridMotion Mini-Program Modules Backdrop + Editorial Sheet
+    ============================================================ */
+    .about-section {
+      position: relative;
+      overflow: hidden;
+      padding: 112px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-section > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .grid-motion-bg {
+      position: absolute;
+      inset: -12% -8%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gm-stage {
+      width: 142%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: rotate(-11deg) scale(1.04);
+      transform-origin: center center;
+      opacity: 0.72;
+      will-change: transform;
+    }
+
+    .gm-row {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .gm-tile {
+      width: 244px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(18, 29, 25, 0.09);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gm-tile--emerald {
+      background: rgba(17, 118, 96, 0.90);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .gm-tile__title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .gm-tile--emerald .gm-tile__title {
+      color: #FFFFFF;
+    }
+
+    .gm-tile__sub {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .gm-tile--emerald .gm-tile__sub {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .grid-motion-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, var(--bg-canvas) 0%, rgba(245, 247, 244, 0.24) 18%, rgba(245, 247, 244, 0.22) 82%, var(--bg-canvas) 100%),
+        radial-gradient(ellipse 72% 66% at 50% 52%, rgba(245, 247, 244, 0.42) 0%, rgba(245, 247, 244, 0.10) 72%, rgba(245, 247, 244, 0.64) 100%);
+    }
+
+    /* Open split frosted cards (v1 layout) so the angled GridMotion wall shines cleanly through gaps */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(17, 118, 96, 0.12);
+      border-radius: 22px;
+      box-shadow: 0 4px 18px rgba(13, 62, 50, 0.05);
+      transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+    }
+
+    .about-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 12px 30px rgba(17, 118, 96, 0.10);
+    }
+
+    .about-story {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .about-story h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .about-story p {
+      color: var(--ink-muted);
+      max-width: 56ch;
+      margin-bottom: 14px;
+    }
+
+    .about-story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlight {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 18px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      font-size: var(--text-body);
+    }
+
+    .directions-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .dir-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dir-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .dir-card__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .dir-card:hover .dir-card__icon {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dir-card__num {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .dir-card__title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       03. WHO WE ARE LOOKING FOR — Architectural Hairline Index Grid
+    ============================================================ */
+    .looking-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      margin-bottom: 56px;
+    }
+
+    .looking-cell {
+      padding: 32px 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      transition: background-color 0.2s var(--ease-out);
+    }
+
+    .looking-cell:hover {
+      background: var(--bg-surface);
+    }
+
+    .looking-cell--span2 {
+      grid-column: span 2;
+    }
+
+    .looking-cell__title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      transition: color 0.18s var(--ease-out);
+    }
+
+    .looking-cell:hover .looking-cell__title {
+      color: var(--accent);
+    }
+
+    .looking-cell__desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .welcome-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 48px;
+      align-items: start;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sub-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .plain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .plain-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: var(--text-body);
+      color: var(--ink-primary);
+      max-width: 60ch;
+    }
+
+    .plain-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .reassure-pull {
+      padding-left: 24px;
+      border-left: 3px solid var(--accent);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      max-width: 36ch;
+    }
+
+    /* ============================================================
+       04. WHAT YOU WILL DO — Editorial Horizontal Split Rows
+    ============================================================ */
+    .do-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .do-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .do-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.42fr) minmax(0, 0.58fr);
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+      transition: background-color 0.2s var(--ease-out);
+    }
+
+    .do-row__title {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .do-row:hover .do-row__title {
+      color: var(--accent);
+    }
+
+    .do-row__items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .do-row__items li {
+      position: relative;
+      padding-left: 18px;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .do-row__items li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ============================================================
+       05. WHAT YOU WILL GAIN — Sticky Horizontal Emerald Mountain-Sea Panorama
+    ============================================================ */
+    .gain-section {
+      padding: 48px 0 80px;
+      scroll-margin-top: 24px;
+      --gain-title-color: #FFFFFF;
+      --gain-meta-color: rgba(255, 255, 255, 0.86);
+      --gain-scrim-alpha: 0.70;
+    }
+
+    .pano-defs-svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gain-runway {
+      position: relative;
+      width: 100%;
+    }
+
+    .gain-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding: 72px 0 24px;
+    }
+
+    .gain-header-block {
+      margin-bottom: 24px;
+    }
+
+    .gain-header-block .section-intro {
+      margin-bottom: 0;
+    }
+
+    .gain-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 8px 0 20px;
+    }
+
+    .gain-track {
+      display: flex;
+      gap: 26px;
+      width: max-content;
+      padding-left: max(28px, calc((100vw - var(--container-max)) / 2 + 28px));
+      padding-right: max(28px, calc((100vw - var(--container-max)) / 2 + 28px));
+      will-change: transform;
+    }
+
+    .gain-pano-card {
+      position: relative;
+      width: 388px;
+      height: min(492px, 60vh);
+      min-height: 416px;
+      border-radius: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 16px 40px rgba(13, 42, 35, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.24s var(--ease-out);
+      isolation: isolate;
+    }
+
+    .gain-pano-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .gain-pano-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .gain-pano-top {
+      position: relative;
+      z-index: 2;
+      padding: 30px 28px 0;
+    }
+
+    .gain-pano-index {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--gain-meta-color);
+      margin-bottom: 12px;
+      transition: color 0.12s linear;
+    }
+
+    .gain-pano-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--gain-title-color);
+      transition: color 0.12s linear;
+    }
+
+    .gain-pano-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 46px 28px 28px;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 28, 23, 0) 0%,
+        rgba(9, 28, 23, calc(var(--gain-scrim-alpha) * 0.62)) 34%,
+        rgba(9, 28, 23, var(--gain-scrim-alpha)) 100%
+      );
+      color: #F4FBF8;
+    }
+
+    .gain-pano-desc {
+      font-size: var(--text-sm);
+      line-height: 1.68;
+      color: rgba(246, 252, 249, 0.95);
+    }
+
+    .gain-pano-extra {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      color: #C7F8E8;
+      font-weight: 600;
+    }
+
+    /* Quiet editorial footnote (no noisy colored alert box) */
+    .gain-footnote {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      max-width: 78ch;
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       06. WHAT WE EXPECT — Clean Two-Column Hairline Comparison
+    ============================================================ */
+    .expect-section {
+      border-top: 1px solid var(--line);
+    }
+
+    .expect-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .expect-col {
+      padding: 36px 40px 36px 0;
+    }
+
+    .expect-col + .expect-col {
+      padding: 36px 0 36px 44px;
+      border-left: 1px solid var(--line);
+    }
+
+    .expect-col__title {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 22px;
+    }
+
+    .expect-closing {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    .expect-closing strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       07. ABOUT THE TEAM — Full-Width Calm Tinted Surface Band (Zero Box Cage)
+    ============================================================ */
+    .team-band {
+      background: var(--bg-surface-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 88px 0;
+    }
+
+    .team-lead {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      margin-bottom: 36px;
+    }
+
+    .team-points {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+
+    .team-point {
+      padding: 24px 24px 24px 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .team-point + .team-point {
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .team-closing {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--accent);
+      max-width: 58ch;
+    }
+
+    /* ============================================================
+       08. APPLY NOW — Curved Dark-Emerald Theater + Real Gravity Pendulum Phone
+    ============================================================ */
+    .apply-section {
+      padding: 88px 0 96px;
+    }
+
+    .apply-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 54px rgba(13, 32, 27, 0.08);
+    }
+
+    .contact-theater {
+      position: relative;
+      background: linear-gradient(160deg, #0D201B 0%, #102B24 52%, #0B1B17 100%);
+      border-radius: 0 0 64px 64px;
+      padding: 76px 28px 190px;
+      text-align: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .contact-theater::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 42%, rgba(22, 163, 126, 0.18), transparent 72%),
+        radial-gradient(circle at 20% 80%, rgba(91, 227, 106, 0.08), transparent 44%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pixel-blast--theater {
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .contact-word-stage {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      margin: 0 auto;
+    }
+
+    .contact-big-word {
+      font-family: var(--font-poster);
+      font-size: clamp(4.5rem, 12vw, 8.8rem);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: #F7FAF8;
+      text-transform: uppercase;
+      display: block;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .word-sticker {
+      position: absolute;
+      z-index: 4;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .word-sticker--mail {
+      top: -18%;
+      left: 16%;
+      width: clamp(42px, 5.2vw, 62px);
+      transform: rotate(-14deg);
+    }
+    .word-sticker--mail:hover {
+      transform: rotate(-4deg) scale(1.14) translateY(-3px);
+    }
+
+    .word-sticker--wechat {
+      bottom: -16%;
+      left: -3%;
+      width: clamp(44px, 5.4vw, 64px);
+      transform: rotate(-8deg);
+    }
+    .word-sticker--wechat:hover {
+      transform: rotate(6deg) scale(1.14) translateY(-3px);
+    }
+
+    .word-sticker--spark {
+      top: -16%;
+      right: 17%;
+      width: clamp(40px, 5vw, 58px);
+      transform: rotate(12deg);
+    }
+    .word-sticker--spark:hover {
+      transform: rotate(-8deg) scale(1.16) translateY(-3px);
+    }
+
+    .word-sticker--pin {
+      bottom: -16%;
+      right: 1%;
+      width: clamp(38px, 4.8vw, 56px);
+      transform: rotate(10deg);
+    }
+    .word-sticker--pin:hover {
+      transform: rotate(-4deg) scale(1.16) translateY(-3px);
+    }
+
+    .pendulum-anchor {
+      position: absolute;
+      left: 50%;
+      top: calc(100% - 6px);
+      width: 0;
+      height: 0;
+      z-index: 5;
+    }
+
+    .pendulum-rig {
+      position: relative;
+      left: -46px;
+      top: 0;
+      width: 92px;
+      height: 172px;
+      transform-origin: 50% 0%;
+      will-change: transform;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .pendulum-rig.is-dragging {
+      cursor: grabbing;
+    }
+
+    .pendulum-svg {
+      display: block;
+      width: 92px;
+      height: 172px;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.42));
+      transition: filter 0.2s var(--ease-out);
+    }
+
+    .pendulum-rig:hover .pendulum-svg {
+      filter: drop-shadow(0 14px 24px rgba(91, 227, 106, 0.34));
+    }
+
+    /* Clean Un-nested Lower Application Deck */
+    .apply-lower {
+      padding: 52px 56px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .apply-desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .apply-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .apply-meta__label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .apply-meta__val {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .remark-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .remark-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 8px 8px 8px 16px;
+      background: var(--bg-canvas);
+    }
+
+    .remark-code {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s var(--ease-out), transform 0.16s var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copy-btn.is-copied {
+      background: #0D8A4E;
+    }
+
+    .contact-direct {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: var(--text-sm);
+    }
+
+    .contact-direct__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-muted);
+    }
+
+    .contact-direct__item a {
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.18s var(--ease-out);
+    }
+
+    .contact-direct__item a:hover {
+      color: var(--accent);
+    }
+
+    /* Clean QR Column (zero nested card-in-card box) */
+    .qr-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding-left: 36px;
+      border-left: 1px solid var(--line);
+    }
+
+    .qr-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .qr-frame {
+      position: relative;
+      width: 224px;
+      height: 274px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(13, 32, 27, 0.06);
+    }
+
+    .qr-real-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-frame.has-qr .qr-real-img {
+      display: block;
+    }
+
+    .qr-frame.has-qr .qr-placeholder {
+      display: none;
+    }
+
+    .qr-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      color: var(--accent);
+    }
+
+    .qr-placeholder__label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .qr-sub {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 56px 0 44px;
+      background: var(--bg-canvas);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 0.9fr));
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .footer-brand__name {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .footer-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .footer-list strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .footer-list a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.18s var(--ease-out);
+    }
+
+    .footer-list a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      z-index: 120;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal (Never traps content invisible if JS/observer unavailable) */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    [data-reveal].is-revealed {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: opacity 0.52s var(--ease-out), transform 0.52s var(--ease-out);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .about-grid,
+      .welcome-split,
+      .apply-lower {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .qr-column {
+        padding-left: 0;
+        padding-top: 32px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+      .looking-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .looking-cell--span2 {
+        grid-column: span 2;
+      }
+      .team-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .team-point:nth-child(3) {
+        padding-left: 0;
+        border-left: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 64px 0;
+      }
+      .container,
+      .hero-inner {
+        padding: 0 20px;
+      }
+      .hero {
+        min-height: 82dvh;
+        padding: 112px 0 64px;
+      }
+      .about-section {
+        padding: 72px 0;
+      }
+      .about-story {
+        padding: 26px 22px;
+      }
+      .directions-box,
+      .looking-grid,
+      .do-row,
+      .expect-cols,
+      .team-points,
+      .apply-meta,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .looking-cell--span2 {
+        grid-column: span 1;
+      }
+      .do-row {
+        gap: 14px;
+        padding: 24px 0;
+      }
+      .expect-col,
+      .expect-col + .expect-col {
+        padding: 28px 0;
+        border-left: none;
+      }
+      .expect-col + .expect-col {
+        border-top: 1px solid var(--line);
+      }
+      .team-point,
+      .team-point + .team-point {
+        padding: 18px 0;
+        border-left: none;
+      }
+      .contact-theater {
+        border-radius: 0 0 40px 40px;
+        padding: 56px 16px 176px;
+      }
+      .apply-shell {
+        border-radius: 24px;
+      }
+      .apply-lower {
+        padding: 32px 22px 36px;
+      }
+      .remark-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+      }
+      .copy-btn {
+        justify-content: center;
+      }
+
+      /* Mobile Sunrise-to-Sunset Horizontal Touch Swipe */
+      .gain-section {
+        padding: 56px 0 64px;
+      }
+      .gain-runway {
+        height: auto !important;
+      }
+      .gain-sticky {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        overflow: visible;
+      }
+      .gain-viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px 0 18px;
+      }
+      .gain-viewport::-webkit-scrollbar {
+        display: none;
+      }
+      .gain-track {
+        transform: none !important;
+        padding-left: 20px;
+        padding-right: 20px;
+        gap: 16px;
+      }
+      .gain-pano-card {
+        width: 82vw;
+        max-width: 340px;
+        height: 432px;
+        min-height: 416px;
+        scroll-snap-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Borderless Header bleeding over Hero y = 0 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/logo.png" alt="Mate 国青汇" class="brand__logo" />
+        <span class="brand__wordmark" data-i18n="brand.name">Mate 国青汇</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about" data-i18n="nav.about">关于我们</a></li>
+          <li><a href="#looking" data-i18n="nav.looking">招募方向</a></li>
+          <li><a href="#do" data-i18n="nav.do">参与内容</a></li>
+          <li><a href="#gain" data-i18n="nav.gain">你将获得</a></li>
+          <li><a href="#expect" data-i18n="nav.expect">加入要求</a></li>
+          <li><a href="#apply" data-i18n="nav.apply">申请加入</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">РУ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 01. FULL-BLEED MONUMENTAL HERO WITH PIXELBLAST CANVAS -->
+    <section class="hero" id="heroSection">
+      <canvas class="pixel-blast-canvas pixel-blast--hero" id="heroPixelBlast" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <h1 class="hero-title" data-hero-anim data-i18n="hero.title">
+          让 AI 创意落地，让国际视野连接未来
+        </h1>
+
+        <p class="hero-sub" data-hero-anim data-i18n="hero.sub">
+          国青汇 AI 创新团队正在寻找对人工智能、数字技术与互联网产品充满热情的伙伴，一起参与真实项目，在实践中合作成长。
+        </p>
+
+        <p class="hero-audience" data-hero-anim data-i18n="hero.audience">
+          面向黑龙江大学在读国际学生
+        </p>
+
+        <a href="#apply" class="btn-primary" data-hero-anim>
+          <span data-i18n="hero.cta">加入我们</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT US (v1 Open Split Frosted Cards + GridMotion Mini-Program Modules Backdrop) -->
+    <section id="about" class="about-section">
+      <div class="grid-motion-bg" id="gridMotionBg" aria-hidden="true">
+        <div class="gm-stage" id="gmStage"></div>
+      </div>
+      <div class="grid-motion-fade" aria-hidden="true"></div>
+
+      <div class="container">
+        <h2 class="section-title" data-reveal data-i18n="about.title">关于 Mate 国青汇</h2>
+
+        <div class="about-grid">
+          <article class="about-card about-story" data-reveal>
+            <div>
+              <h3 data-i18n="about.whoTitle">我们是谁？</h3>
+              <p data-i18n="about.p1">
+                Mate 国青汇是一个面向在华国际学生的校园与生活服务小程序，专注于为留学生提供真实的实习与就业机会，帮助大家拓展在华发展空间。
+              </p>
+              <p data-i18n="about.p2">
+                同时，平台通过语言沙龙、互学辅导、校园活动与实用生活服务等板块，打破不同文化之间的隔阂，陪伴国际学生更好地适应并融入中国生活。
+              </p>
+            </div>
+            <div class="about-highlight" data-i18n="about.highlight">
+              连接机会、打破隔阂，让每一位在华国际学生都能在这里找到归属与成长的可能。
+            </div>
+          </article>
+
+          <div class="directions-box" data-reveal>
+            <div class="about-card dir-card">
+              <div class="dir-card__top">
+                <div class="dir-card__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <span class="dir-card__num">01</span>
+              </div>
+              <div class="dir-card__title" data-i18n="about.dir1">实习与就业机会对接</div>
+            </div>
+
+            <div class="about-card dir-card">
+              <div class="dir-card__top">
+                <div class="dir-card__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+                <span class="dir-card__num">02</span>
+              </div>
+              <div class="dir-card__title" data-i18n="about.dir2">打破文化隔阂 · 跨文化交流</div>
+            </div>
+
+            <div class="about-card dir-card">
+              <div class="dir-card__top">
+                <div class="dir-card__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <span class="dir-card__num">03</span>
+              </div>
+              <div class="dir-card__title" data-i18n="about.dir3">在华校园与生活适应服务</div>
+            </div>
+
+            <div class="about-card dir-card">
+              <div class="dir-card__top">
+                <div class="dir-card__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <span class="dir-card__num">04</span>
+              </div>
+              <div class="dir-card__title" data-i18n="about.dir4">国际化青年社群共建</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. WHO WE ARE LOOKING FOR (Pure Architectural Hairline Grid) -->
+    <section id="looking">
+      <div class="container">
+        <h2 class="section-title" data-reveal data-i18n="looking.title">我们正在寻找你</h2>
+        <p class="section-intro" data-reveal data-i18n="looking.desc">
+          对 AI 充满好奇，愿意尝试新工具、新技术，并且希望将自己的想法付诸实践。我们尤其欢迎具有跨文化背景、熟悉不同语言和文化环境的国际学生。
+        </p>
+
+        <div class="looking-grid" data-reveal>
+          <article class="looking-cell">
+            <h3 class="looking-cell__title" data-i18n="looking.f1Title">AI 工具应用</h3>
+            <p class="looking-cell__desc" data-i18n="looking.f1Desc">熟悉或愿意学习 ChatGPT、Claude、Gemini、Codex 等 AI 工具，探索实际场景中的高效用法。</p>
+          </article>
+
+          <article class="looking-cell">
+            <h3 class="looking-cell__title" data-i18n="looking.f2Title">AI 辅助编程</h3>
+            <p class="looking-cell__desc" data-i18n="looking.f2Desc">对 AI 编程、代码生成、软件开发辅助等方向感兴趣，愿意在实践中打磨开发流程。</p>
+          </article>
+
+          <article class="looking-cell">
+            <h3 class="looking-cell__title" data-i18n="looking.f3Title">AI 产品探索</h3>
+            <p class="looking-cell__desc" data-i18n="looking.f3Desc">愿意研究 AI 在校园生活、教育、信息服务等场景中的真实应用价值。</p>
+          </article>
+
+          <article class="looking-cell">
+            <h3 class="looking-cell__title" data-i18n="looking.f4Title">技术测试与研究</h3>
+            <p class="looking-cell__desc" data-i18n="looking.f4Desc">能够主动体验新工具，分析功能表现，发现问题并提出具体改进建议。</p>
+          </article>
+
+          <article class="looking-cell looking-cell--span2">
+            <h3 class="looking-cell__title" data-i18n="looking.f5Title">国际化协作</h3>
+            <p class="looking-cell__desc" data-i18n="looking.f5Desc">能够从国际学生的真实视角参与产品讨论、多语言优化与跨文化体验打磨。</p>
+          </article>
+        </div>
+
+        <div class="welcome-split" data-reveal>
+          <div>
+            <div class="sub-label" data-i18n="looking.welcomeTitle">我们特别欢迎</div>
+            <ul class="plain-list">
+              <li data-i18n="looking.w1">具有跨文化背景，熟悉中国及其他国家文化和交流方式的同学；</li>
+              <li data-i18n="looking.w2">掌握中文、英语、俄语、韩语、日语等多种语言，具备跨语言沟通能力的同学；</li>
+              <li data-i18n="looking.w3">有 AI 工具使用、编程、设计或互联网产品经验的同学。</li>
+            </ul>
+          </div>
+
+          <p class="reassure-pull" data-i18n="looking.reassureText">
+            不要求你已经是技术专家。我们更看重你的兴趣、学习能力和实践意愿。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. WHAT YOU WILL DO (Clean Editorial Rows) -->
+    <section id="do" class="do-section">
+      <div class="container">
+        <h2 class="section-title" data-reveal data-i18n="do.title">加入我们，你将参与</h2>
+        <p class="section-intro" data-reveal data-i18n="do.desc">你将有机会参与国青汇的实际项目建设，而不只是旁观者。</p>
+
+        <div class="do-list" data-reveal>
+          <div class="do-row">
+            <h3 class="do-row__title" data-i18n="do.c1Title">AI 技术探索</h3>
+            <ul class="do-row__items">
+              <li data-i18n="do.c1i1">了解和体验前沿 AI 工具；</li>
+              <li data-i18n="do.c1i2">测试不同 AI 产品的功能与应用效果；</li>
+              <li data-i18n="do.c1i3">探索 AI 在实际业务场景中的使用方式。</li>
+            </ul>
+          </div>
+
+          <div class="do-row">
+            <h3 class="do-row__title" data-i18n="do.c2Title">AI 产品实践</h3>
+            <ul class="do-row__items">
+              <li data-i18n="do.c2i1">参与 AI 校园助手等智能化功能的探索；</li>
+              <li data-i18n="do.c2i2">协助进行产品功能测试与体验优化；</li>
+              <li data-i18n="do.c2i3">参与 AI 应用方案的讨论和设计。</li>
+            </ul>
+          </div>
+
+          <div class="do-row">
+            <h3 class="do-row__title" data-i18n="do.c3Title">技术协作与创新</h3>
+            <ul class="do-row__items">
+              <li data-i18n="do.c3i1">与团队成员共同研究 AI 辅助开发方法；</li>
+              <li data-i18n="do.c3i2">参与数字产品的构思与实践；</li>
+              <li data-i18n="do.c3i3">将创意转化为可落地的项目成果。</li>
+            </ul>
+          </div>
+
+          <div class="do-row">
+            <h3 class="do-row__title" data-i18n="do.c4Title">国际化产品建设</h3>
+            <ul class="do-row__items">
+              <li data-i18n="do.c4i1">从国际学生的实际需求出发提出建议；</li>
+              <li data-i18n="do.c4i2">参与多语言产品体验优化；</li>
+              <li data-i18n="do.c4i3">协助团队理解不同国家用户的使用习惯。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. WHAT YOU WILL GAIN (Sticky Horizontal Emerald Mountain-Sea Sunrise-to-Sunset) -->
+    <section id="gain" class="gain-section">
+      <!-- Master 2400x500 Emerald Mountains & Sea SVG Panorama -->
+      <svg class="pano-defs-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="panoSkyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="skyStop0" offset="0%" stop-color="#525D58" />
+            <stop id="skyStop1" offset="62%" stop-color="#6E746D" />
+            <stop id="skyStop2" offset="100%" stop-color="#8A7E72" />
+          </linearGradient>
+
+          <linearGradient id="panoSeaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="seaStop0" offset="0%" stop-color="#3F5C54" />
+            <stop id="seaStop1" offset="100%" stop-color="#293F3A" />
+          </linearGradient>
+
+          <radialGradient id="panoSunHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop id="sunHalo0" offset="0%" stop-color="#FFF2CC" stop-opacity="0.95" />
+            <stop id="sunHalo1" offset="42%" stop-color="#FFE0A3" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#FFE0A3" stop-opacity="0" />
+          </radialGradient>
+
+          <g id="emeraldSeaPano">
+            <rect x="0" y="0" width="2400" height="350" fill="url(#panoSkyGrad)" />
+
+            <g id="panoCloudHigh" fill="#B5B1A8" opacity="0.45">
+              <path d="M510 118 Q548 92 592 108 Q630 88 672 108 Q708 112 722 128 L488 128 Z" />
+              <path d="M1040 94 Q1086 64 1142 84 Q1196 58 1252 88 Q1298 92 1316 112 L1018 112 Z" />
+              <path d="M1670 112 Q1720 82 1782 102 Q1838 78 1894 106 Q1936 112 1954 128 L1644 128 Z" />
+              <path d="M2140 96 Q2185 72 2236 90 Q2282 70 2334 94 Q2366 100 2382 114 L2116 114 Z" />
+            </g>
+
+            <circle id="panoSunHalo" cx="260" cy="325" r="108" fill="url(#panoSunHaloGrad)" />
+            <circle id="panoSunDisc" cx="260" cy="325" r="30" fill="#FFF7DF" />
+
+            <path
+              id="panoCloudBank"
+              fill="#968E84"
+              opacity="0.72"
+              d="M0 318
+                 Q65 268 135 288 Q195 244 272 272 Q335 256 392 288
+                 Q455 248 532 270 Q602 222 695 252 Q768 232 842 268
+                 Q912 224 1005 244 Q1086 198 1182 238 Q1260 220 1332 258
+                 Q1412 226 1495 258 Q1576 218 1668 250 Q1748 232 1824 268
+                 Q1902 228 1988 254 Q2072 214 2168 248 Q2246 232 2322 266
+                 Q2368 254 2400 270 L2400 352 L0 352 Z"
+            />
+
+            <path
+              id="panoMtnFar"
+              fill="#4A6B62"
+              opacity="0.68"
+              d="M0 342
+                 L0 296 Q90 250 185 276 Q275 232 375 282
+                 Q470 252 575 294 Q685 248 795 286 Q890 264 985 304
+                 Q1110 268 1225 302 Q1345 246 1465 286 Q1575 252 1690 294
+                 Q1815 242 1935 284 Q2050 248 2165 280 Q2275 238 2400 278
+                 L2400 346 Z"
+            />
+
+            <path
+              id="panoMtnMid"
+              fill="#265A4C"
+              d="M0 346
+                 L0 272 Q72 230 158 270 Q235 248 320 310 Q385 332 465 344
+                 L845 344 Q915 308 992 316 Q1068 294 1148 326 Q1205 338 1265 344
+                 L1455 344 Q1518 310 1585 322 Q1655 298 1735 328 Q1790 338 1848 344
+                 L2015 344 Q2102 288 2205 302 Q2295 268 2400 306
+                 L2400 346 Z"
+            />
+
+            <rect x="0" y="340" width="2400" height="160" fill="url(#panoSeaGrad)" />
+            <ellipse id="panoWaterGlow" cx="260" cy="368" rx="145" ry="26" fill="#FFE6B0" opacity="0.24" />
+
+            <g id="panoWavesDeep" fill="#1F4A3F" opacity="0.58">
+              <path d="M0 364 Q140 352 290 366 T600 364 T920 368 T1250 362 T1580 367 T1910 363 T2240 366 L2400 364 L2400 384 L0 384 Z" />
+              <path d="M0 404 Q165 390 340 408 T700 404 T1060 410 T1420 402 T1780 409 T2140 403 L2400 408 L2400 434 L0 434 Z" />
+              <path d="M0 452 Q180 438 380 456 T780 450 T1180 458 T1580 448 T1980 456 L2400 450 L2400 500 L0 500 Z" />
+            </g>
+
+            <g id="panoWavesLight" stroke="#A8D4C7" stroke-width="2.2" stroke-linecap="round" opacity="0.46">
+              <line x1="88" y1="356" x2="148" y2="356" />
+              <line x1="230" y1="376" x2="298" y2="376" />
+              <line x1="448" y1="358" x2="512" y2="358" />
+              <line x1="590" y1="384" x2="665" y2="384" />
+              <line x1="720" y1="362" x2="778" y2="362" />
+              <line x1="895" y1="374" x2="968" y2="374" />
+              <line x1="1065" y1="358" x2="1138" y2="358" />
+              <line x1="1195" y1="392" x2="1272" y2="392" />
+              <line x1="1380" y1="364" x2="1445" y2="364" />
+              <line x1="1540" y1="382" x2="1618" y2="382" />
+              <line x1="1710" y1="360" x2="1776" y2="360" />
+              <line x1="1865" y1="390" x2="1940" y2="390" />
+              <line x1="2050" y1="364" x2="2125" y2="364" />
+              <line x1="2215" y1="384" x2="2290" y2="384" />
+              <line x1="340" y1="422" x2="420" y2="422" />
+              <line x1="650" y1="432" x2="735" y2="432" />
+              <line x1="980" y1="426" x2="1062" y2="426" />
+              <line x1="1320" y1="436" x2="1410" y2="436" />
+              <line x1="1660" y1="424" x2="1742" y2="424" />
+              <line x1="2010" y1="434" x2="2095" y2="434" />
+            </g>
+
+            <g id="panoForeLeft">
+              <path id="panoShoreSand" fill="#9E825E" d="M0 442 Q96 426 196 450 Q258 466 292 500 L0 500 Z" />
+              <path id="panoShoreGreen" fill="#18473A" d="M0 412 Q88 394 176 424 Q224 440 256 468 Q170 460 0 466 Z" />
+              <g id="panoPineDark" fill="#123D32">
+                <path d="M58 292 L24 360 L44 356 L14 416 L102 416 L72 356 L92 360 Z" />
+                <path d="M126 322 L98 378 L114 375 L90 422 L162 422 L138 375 L154 378 Z" />
+                <path d="M18 250 L-10 318 L8 315 L-18 376 L54 376 L28 315 L44 318 Z" />
+              </g>
+              <g id="panoPineLight" fill="#1D5C4B" opacity="0.88">
+                <path d="M58 292 L58 416 L102 416 L72 356 L92 360 Z" />
+                <path d="M126 322 L126 422 L162 422 L138 375 L154 378 Z" />
+              </g>
+            </g>
+
+            <g id="panoForeRight">
+              <path id="panoRightCape" fill="#163F34" d="M2140 462 Q2250 418 2400 404 L2400 500 L2090 500 Q2112 474 2140 462 Z" />
+              <path id="panoRightPine" fill="#0F3027" d="M2332 326 L2302 384 L2318 380 L2294 426 L2370 426 L2346 380 L2362 384 Z" />
+            </g>
+          </g>
+        </defs>
+      </svg>
+
+      <div class="gain-runway" id="gainRunway">
+        <div class="gain-sticky" id="gainSticky">
+          <div class="container">
+            <div class="gain-header-block">
+              <h2 class="section-title" data-i18n="gain.title">加入我们，你将获得</h2>
+              <p class="section-intro" data-i18n="gain.desc">我们希望这不仅是一段团队经历，更是一次有实际收获的成长体验。</p>
+            </div>
+          </div>
+
+          <div class="gain-viewport" id="gainViewport">
+            <div class="gain-track" id="gainTrack">
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">01</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g1Title">AI 技术学习与实践</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g1Desc">接触人工智能领域的新工具和新应用，学习 AI 辅助开发、产品设计及技术应用方法，在真实项目中提升数字技术能力。</p>
+                </div>
+              </article>
+
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="400 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">02</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g2Title">真实创业项目经历</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g2Desc">参与正在推进的校园数字化服务项目，了解创业项目从构思、规划到产品落地的过程，积累宝贵的实践经验。</p>
+                </div>
+              </article>
+
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="800 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">03</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g3Title">国际化团队协作</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g3Desc">与中国学生及不同文化背景的团队成员合作，提升跨文化沟通、团队协作和项目执行能力。</p>
+                </div>
+              </article>
+
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="1200 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">04</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g4Title">实习实践与学分支持</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g4Desc">符合学校相关规定及项目要求的同学，可根据实际情况申请实习实践证明及相关学分认定。</p>
+                </div>
+              </article>
+
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="1600 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">05</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g5Title">项目参与证明</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g5Desc">根据实际参与情况，为符合条件的团队成员提供项目参与证明或实践经历证明。</p>
+                </div>
+              </article>
+
+              <article class="gain-pano-card">
+                <svg class="gain-pano-svg" viewBox="2000 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <use href="#emeraldSeaPano"></use>
+                </svg>
+                <div class="gain-pano-top">
+                  <div class="gain-pano-index">06</div>
+                  <h3 class="gain-pano-title" data-i18n="gain.g6Title">中国创新创业环境体验</h3>
+                </div>
+                <div class="gain-pano-bottom">
+                  <p class="gain-pano-desc" data-i18n="gain.g6Desc">参与中国本土创新创业项目，了解中国数字经济和人工智能产业的发展，积累在中国开展创新创业实践的经验。</p>
+                  <p class="gain-pano-extra" data-i18n="gain.g6Extra">对于未来有意在中国创新创业的同学，团队也愿意提供相关创业政策信息和申请渠道方面的咨询与指引。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="gain-footnote" data-reveal data-i18n="gain.note">
+          注：学分、实习实践证明及其他支持均以学校规定、实际参与情况和相关审核结果为准。创业及签证政策以主管部门现行规定和审批结果为准，加入团队不代表自动获得签证资格。
+        </p>
+      </div>
+    </section>
+
+    <!-- 06. WHAT WE EXPECT (Clean Two-Column Hairline Comparison) -->
+    <section id="expect" class="expect-section">
+      <div class="container">
+        <h2 class="section-title" data-reveal data-i18n="expect.title">我们希望你具备</h2>
+
+        <div class="expect-cols" data-reveal>
+          <div class="expect-col">
+            <h3 class="expect-col__title" data-i18n="expect.basicTitle">基本要求</h3>
+            <ul class="plain-list">
+              <li data-i18n="expect.b1">黑龙江大学在读国际学生；</li>
+              <li data-i18n="expect.b2">对人工智能、数字技术或互联网产品有兴趣；</li>
+              <li data-i18n="expect.b3">具备一定的中文或英语沟通能力；</li>
+              <li data-i18n="expect.b4">有责任心，愿意主动学习和参与团队协作；</li>
+              <li data-i18n="expect.b5">能够保证一定的项目参与时间。</li>
+            </ul>
+          </div>
+
+          <div class="expect-col">
+            <h3 class="expect-col__title" data-i18n="expect.bonusTitle">以下经历会成为加分项</h3>
+            <ul class="plain-list">
+              <li data-i18n="expect.p1">有 ChatGPT、Claude、Gemini 等 AI 工具使用经验；</li>
+              <li data-i18n="expect.p2">熟悉 AI 辅助编程或自动化工具；</li>
+              <li data-i18n="expect.p3">有计算机、软件工程、人工智能等相关专业背景；</li>
+              <li data-i18n="expect.p4">有个人 AI 项目、技术作品或实践经历；</li>
+              <li data-i18n="expect.p5">掌握中文、英语、俄语、韩语、日语等多种语言；</li>
+              <li data-i18n="expect.p6">具有跨文化背景或跨文化交流经验。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="expect-closing" data-reveal>
+          <strong data-i18n="expect.note1">我们不以专业和已有技术水平作为唯一标准。</strong>
+          <span data-i18n="expect.note2">即使你还没有丰富的编程经验，只要你对 AI 有热情、愿意学习，也欢迎申请。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 07. ABOUT THE TEAM (Full-Width Calm Surface Band) -->
+    <section id="team" class="team-band">
+      <div class="container" data-reveal>
+        <h2 class="section-title" data-i18n="team.title">与有想法的人一起，做真正有价值的事。</h2>
+        <p class="team-lead" data-i18n="team.lead">在这里，你将有机会：</p>
+
+        <div class="team-points">
+          <div class="team-point" data-i18n="team.t1">参与真实的 AI 应用项目</div>
+          <div class="team-point" data-i18n="team.t2">与不同专业、不同文化背景的成员交流</div>
+          <div class="team-point" data-i18n="team.t3">接触实际产品开发和创业实践</div>
+          <div class="team-point" data-i18n="team.t4">将自己的技术兴趣转化为项目成果</div>
+        </div>
+
+        <p class="team-closing" data-i18n="team.closing">
+          我们期待建立一个开放、积极、富有创造力的国际化团队。
+        </p>
+      </div>
+    </section>
+
+    <!-- 08. APPLY NOW (Curved Dark-Emerald Theater + Real Gravity Pendulum Phone) -->
+    <section class="apply-section" id="apply">
+      <div class="container">
+        <div class="apply-shell" data-reveal>
+          <div class="contact-theater" id="contactTheater">
+            <canvas class="pixel-blast-canvas pixel-blast--theater" id="applyPixelBlast" aria-hidden="true"></canvas>
+
+            <div>
+              <div class="contact-word-stage">
+                <span class="contact-big-word">JOIN US</span>
+
+                <svg class="word-sticker word-sticker--mail" viewBox="0 0 64 46" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="60" height="42" rx="7" fill="#EEF2F0" stroke="#182723" stroke-width="2.5"/>
+                  <path d="M5 7L32 27L59 7" stroke="#182723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M6 40L23 24M58 40L41 24" stroke="#9BA8A3" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+
+                <svg class="word-sticker word-sticker--wechat" viewBox="0 0 68 56" fill="none" aria-hidden="true">
+                  <ellipse cx="26" cy="23" rx="22" ry="18" fill="#5CE16B"/>
+                  <path d="M12 36L8 44L19 39Z" fill="#5CE16B"/>
+                  <circle cx="19" cy="21" r="2.7" fill="#0F281F"/>
+                  <circle cx="33" cy="21" r="2.7" fill="#0F281F"/>
+                  <ellipse cx="46" cy="36" rx="18" ry="14" fill="#35C865" stroke="#0D201B" stroke-width="2"/>
+                  <path d="M56 46L61 52L50 49Z" fill="#35C865"/>
+                  <circle cx="40.5" cy="35" r="2.2" fill="#0F281F"/>
+                  <circle cx="51.5" cy="35" r="2.2" fill="#0F281F"/>
+                </svg>
+
+                <svg class="word-sticker word-sticker--spark" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+                  <path d="M29 5C42 5 51 15 51 29C51 43 42 52 29 52C16 52 7 43 7 29C7 15 16 5 29 5Z" fill="#3AA0F3"/>
+                  <path d="M29 14L32.8 25.2L44 29L32.8 32.8L29 44L25.2 32.8L14 29L25.2 25.2L29 14Z" fill="#FFFFFF"/>
+                </svg>
+
+                <svg class="word-sticker word-sticker--pin" viewBox="0 0 54 62" fill="none" aria-hidden="true">
+                  <ellipse cx="27" cy="54" rx="17" ry="6" fill="#C44726" opacity="0.92"/>
+                  <path d="M27 4C15.4 4 6 13.4 6 25C6 39.2 27 54 27 54C27 54 48 39.2 48 25C48 13.4 38.6 4 27 4Z" fill="#EA653B"/>
+                  <circle cx="27" cy="24" r="8.5" fill="#10251F"/>
+                </svg>
+
+                <!-- Real Gravity Damped Pendulum Telephone Handset -->
+                <div class="pendulum-anchor">
+                  <div class="pendulum-rig" id="pendulumRig" role="button" tabindex="0" aria-label="Interactive swinging telephone">
+                    <svg class="pendulum-svg" viewBox="0 0 92 172" fill="none">
+                      <circle cx="46" cy="4" r="4" fill="#D5F5E7"/>
+                      <path
+                        d="M46 5
+                           C55 9, 55 13, 46 16
+                           C37 19, 37 23, 46 26
+                           C55 29, 55 33, 46 36
+                           C37 39, 37 43, 46 46
+                           C55 49, 55 53, 46 56
+                           C37 59, 37 63, 46 66
+                           C55 69, 55 73, 46 76
+                           L46 84"
+                        stroke="#F4F8F6"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <g transform="translate(0, 2)">
+                        <path
+                          d="M52 78
+                             H58
+                             C63 78 65 81 65 86
+                             V98
+                             C65 103 62 106 57 106
+                             H54
+                             C48 112 48 128 54 134
+                             H57
+                             C62 134 65 137 65 142
+                             V154
+                             C65 159 63 162 58 162
+                             H51
+                             C35 162 27 144 27 120
+                             C27 96 35 78 52 78Z"
+                          fill="#5BE36A"
+                        />
+                        <path
+                          d="M44 88 C35 98, 35 142, 44 152"
+                          stroke="#A6FAAD"
+                          stroke-width="3.2"
+                          stroke-linecap="round"
+                          opacity="0.72"
+                        />
+                        <rect x="52" y="83" width="2.4" height="19" rx="1.2" fill="#185C2A" opacity="0.45"/>
+                        <rect x="52" y="138" width="2.4" height="19" rx="1.2" fill="#185C2A" opacity="0.45"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apply-lower">
+            <div>
+              <h2 class="section-title" data-i18n="apply.title">你的下一个创意，也许就从这里开始。</h2>
+              <p class="apply-desc" data-i18n="apply.desc">
+                如果你对 AI 技术充满兴趣，希望参与真实的创新创业项目，欢迎加入国青汇 AI 创新团队。
+              </p>
+
+              <div class="apply-meta">
+                <div>
+                  <div class="apply-meta__label" data-i18n="apply.targetLabel">招募对象</div>
+                  <div class="apply-meta__val" data-i18n="apply.targetVal">黑龙江大学在读国际学生</div>
+                </div>
+                <div>
+                  <div class="apply-meta__label" data-i18n="apply.dirLabel">招募方向</div>
+                  <div class="apply-meta__val" data-i18n="apply.dirVal">AI 技术研究、AI 产品实践、AI 辅助开发及国际化产品协作</div>
+                </div>
+              </div>
+
+              <div class="remark-label" data-i18n="apply.howLabel">扫描右侧二维码添加负责人微信，备注：</div>
+              <div class="remark-bar">
+                <span class="remark-code" id="remarkText" data-i18n="apply.remarkTemplate">AI团队招募 + 姓名 + 国籍</span>
+                <button type="button" class="copy-btn" id="copyRemarkBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span data-i18n="apply.copyBtn">复制备注模板</span>
+                </button>
+              </div>
+
+              <div class="contact-direct">
+                <div class="contact-direct__item">
+                  <span data-i18n="apply.emailLabel">邮箱：</span>
+                  <a href="mailto:zhouyuchao42@163.com">zhouyuchao42@163.com</a>
+                </div>
+                <div class="contact-direct__item">
+                  <span data-i18n="apply.phoneLabel">电话：</span>
+                  <a href="tel:18745670280">18745670280</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real WeChat QR Code -->
+            <div class="qr-column">
+              <div class="qr-title" data-i18n="apply.qrTitle">负责人微信二维码</div>
+
+              <div class="qr-frame has-qr" id="qrFrame">
+                <img
+                  src="./assets/wechat-qr.jpg"
+                  alt="负责人微信二维码"
+                  class="qr-real-img"
+                />
+              </div>
+
+              <div class="qr-sub">Mate Guoqinghui · AI Innovation Team</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo.png" alt="Mate 国青汇" />
+            <span class="footer-brand__name" data-i18n="brand.name">Mate 国青汇</span>
+          </div>
+          <p class="footer-note" data-i18n="footer.disclaimer">
+            项目具体工作安排、参与要求及支持政策以团队实际通知为准。
+          </p>
+        </div>
+
+        <ul class="footer-list">
+          <li><strong data-i18n="footer.hostLabel">主办团队：</strong><span data-i18n="footer.hostVal">国青汇项目团队</span></li>
+          <li><strong data-i18n="footer.targetLabel">招募对象：</strong><span data-i18n="footer.targetVal">黑龙江大学在读国际学生</span></li>
+        </ul>
+
+        <ul class="footer-list">
+          <li><strong data-i18n="footer.formLabel">招募形式：</strong><span data-i18n="footer.formVal">团队成员招募</span></li>
+          <li><strong data-i18n="footer.emailLabel">邮箱：</strong><a href="mailto:zhouyuchao42@163.com">zhouyuchao42@163.com</a></li>
+          <li><strong data-i18n="footer.phoneLabel">电话：</strong><a href="tel:18745670280">18745670280</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Mate Guoqinghui</span>
+        <span data-i18n="footer.langTip">中文 / English / Русский</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+  <script>
+    /* ============================================================
+       1. TRILINGUAL I18N (ZH / EN / RU — Direct, natural copy)
+    ============================================================ */
+    const I18N = {
+      zh: {
+        _title: '国青汇 AI 创新团队招募 · Mate Guoqinghui',
+        _htmlLang: 'zh-CN',
+        'brand.name': 'Mate 国青汇',
+        'nav.about': '关于我们',
+        'nav.looking': '招募方向',
+        'nav.do': '参与内容',
+        'nav.gain': '你将获得',
+        'nav.expect': '加入要求',
+        'nav.apply': '申请加入',
+
+        'hero.title': '让 AI 创意落地，让国际视野连接未来',
+        'hero.sub': '国青汇 AI 创新团队正在寻找对人工智能、数字技术与互联网产品充满热情的国际学生，一起参与真实项目建设，在实践中合作成长。',
+        'hero.audience': '面向黑龙江大学在读国际学生',
+        'hero.cta': '加入我们',
+
+        'about.title': '关于 Mate 国青汇',
+        'about.whoTitle': '我们是谁？',
+        'about.p1': 'Mate 国青汇是一个面向在华国际学生的校园与生活服务小程序，专注于为留学生提供真实的实习与就业机会，帮助大家拓展在华发展空间。',
+        'about.p2': '同时，平台通过语言沙龙、互学辅导、校园活动与实用生活服务等板块，打破不同文化之间的隔阂，陪伴国际学生更好地适应并融入中国生活。',
+        'about.highlight': '连接机会、打破隔阂，让每一位在华国际学生都能在这里找到归属与成长的可能。',
+        'about.dir1': '实习与就业机会对接',
+        'about.dir2': '打破文化隔阂 · 跨文化交流',
+        'about.dir3': '在华校园与生活适应服务',
+        'about.dir4': '国际化青年社群共建',
+
+        'looking.title': '我们正在寻找你',
+        'looking.desc': '对 AI 充满好奇，愿意尝试新工具、新技术，并且希望将自己的想法付诸实践。我们尤其欢迎具有跨文化背景、熟悉不同语言和文化环境的国际学生。',
+        'looking.f1Title': 'AI 工具应用',
+        'looking.f1Desc': '熟悉或愿意学习 ChatGPT、Claude、Gemini、Codex 等 AI 工具，探索实际场景中的高效用法。',
+        'looking.f2Title': 'AI 辅助编程',
+        'looking.f2Desc': '对 AI 编程、代码生成、软件开发辅助等方向感兴趣，愿意在实践中打磨开发流程。',
+        'looking.f3Title': 'AI 产品探索',
+        'looking.f3Desc': '愿意研究 AI 在校园生活、教育、信息服务等场景中的真实应用价值。',
+        'looking.f4Title': '技术测试与研究',
+        'looking.f4Desc': '能够主动体验新工具，分析功能表现，发现问题并提出具体改进建议。',
+        'looking.f5Title': '国际化协作',
+        'looking.f5Desc': '能够从国际学生的真实视角参与产品讨论、多语言优化与跨文化体验打磨。',
+        'looking.welcomeTitle': '我们特别欢迎',
+        'looking.w1': '具有跨文化背景，熟悉中国及其他国家文化和交流方式的同学；',
+        'looking.w2': '掌握中文、英语、俄语、韩语、日语等多种语言，具备跨语言沟通能力的同学；',
+        'looking.w3': '有 AI 工具使用、编程、设计或互联网产品经验的同学。',
+        'looking.reassureText': '不要求你已经是技术专家。我们更看重你的兴趣、学习能力和实践意愿。',
+
+        'do.title': '加入我们，你将参与',
+        'do.desc': '你将有机会参与国青汇的实际项目建设，而不只是旁观者。',
+        'do.c1Title': 'AI 技术探索',
+        'do.c1i1': '了解和体验前沿 AI 工具；',
+        'do.c1i2': '测试不同 AI 产品的功能与应用效果；',
+        'do.c1i3': '探索 AI 在实际业务场景中的使用方式。',
+        'do.c2Title': 'AI 产品实践',
+        'do.c2i1': '参与 AI 校园助手等智能化功能的探索；',
+        'do.c2i2': '协助进行产品功能测试与体验优化；',
+        'do.c2i3': '参与 AI 应用方案的讨论和设计。',
+        'do.c3Title': '技术协作与创新',
+        'do.c3i1': '与团队成员共同研究 AI 辅助开发方法；',
+        'do.c3i2': '参与数字产品的构思与实践；',
+        'do.c3i3': '将创意转化为可落地的项目成果。',
+        'do.c4Title': '国际化产品建设',
+        'do.c4i1': '从国际学生的实际需求出发提出建议；',
+        'do.c4i2': '参与多语言产品体验优化；',
+        'do.c4i3': '协助团队理解不同国家用户的使用习惯。',
+
+        'gain.title': '加入我们，你将获得',
+        'gain.desc': '我们希望这不仅是一段团队经历，更是一次有实际收获的成长体验。',
+        'gain.g1Title': 'AI 技术学习与实践',
+        'gain.g1Desc': '接触人工智能领域的新工具和新应用，学习 AI 辅助开发、产品设计及技术应用方法，在真实项目中提升数字技术能力。',
+        'gain.g2Title': '真实创业项目经历',
+        'gain.g2Desc': '参与正在推进的校园数字化服务项目，了解创业项目从构思、规划到产品落地的过程，积累宝贵的实践经验。',
+        'gain.g3Title': '国际化团队协作',
+        'gain.g3Desc': '与中国学生及不同文化背景的团队成员合作，提升跨文化沟通、团队协作和项目执行能力。',
+        'gain.g4Title': '实习实践与学分支持',
+        'gain.g4Desc': '符合学校相关规定及项目要求的同学，可根据实际情况申请实习实践证明及相关学分认定。',
+        'gain.g5Title': '项目参与证明',
+        'gain.g5Desc': '根据实际参与情况，为符合条件的团队成员提供项目参与证明或实践经历证明。',
+        'gain.g6Title': '中国创新创业环境体验',
+        'gain.g6Desc': '参与中国本土创新创业项目，了解中国数字经济和人工智能产业的发展，积累在中国开展创新创业实践的经验。',
+        'gain.g6Extra': '对于未来有意在中国创新创业的同学，团队也愿意提供相关创业政策信息和申请渠道方面的咨询与指引。',
+        'gain.note': '注：学分、实习实践证明及其他支持均以学校规定、实际参与情况和相关审核结果为准。创业及签证政策以主管部门现行规定和审批结果为准，加入团队不代表自动获得签证资格。',
+
+        'expect.title': '我们希望你具备',
+        'expect.basicTitle': '基本要求',
+        'expect.b1': '黑龙江大学在读国际学生；',
+        'expect.b2': '对人工智能、数字技术或互联网产品有兴趣；',
+        'expect.b3': '具备一定的中文或英语沟通能力；',
+        'expect.b4': '有责任心，愿意主动学习和参与团队协作；',
+        'expect.b5': '能够保证一定的项目参与时间。',
+        'expect.bonusTitle': '以下经历会成为加分项',
+        'expect.p1': '有 ChatGPT、Claude、Gemini 等 AI 工具使用经验；',
+        'expect.p2': '熟悉 AI 辅助编程或自动化工具；',
+        'expect.p3': '有计算机、软件工程、人工智能等相关专业背景；',
+        'expect.p4': '有个人 AI 项目、技术作品或实践经历；',
+        'expect.p5': '掌握中文、英语、俄语、韩语、日语等多种语言；',
+        'expect.p6': '具有跨文化背景或跨文化交流经验。',
+        'expect.note1': '我们不以专业和已有技术水平作为唯一标准。',
+        'expect.note2': '即使你还没有丰富的编程经验，只要你对 AI 有热情、愿意学习，也欢迎申请。',
+
+        'team.title': '与有想法的人一起，做真正有价值的事。',
+        'team.lead': '在这里，你将有机会：',
+        'team.t1': '参与真实的 AI 应用项目',
+        'team.t2': '与不同专业、不同文化背景的成员交流',
+        'team.t3': '接触实际产品开发和创业实践',
+        'team.t4': '将自己的技术兴趣转化为项目成果',
+        'team.closing': '我们期待建立一个开放、积极、富有创造力的国际化团队。',
+
+        'apply.title': '你的下一个创意，也许就从这里开始。',
+        'apply.desc': '如果你对 AI 技术充满兴趣，希望参与真实的创新创业项目，欢迎加入国青汇 AI 创新团队。',
+        'apply.targetLabel': '招募对象',
+        'apply.targetVal': '黑龙江大学在读国际学生',
+        'apply.dirLabel': '招募方向',
+        'apply.dirVal': 'AI 技术研究、AI 产品实践、AI 辅助开发及国际化产品协作',
+        'apply.howLabel': '扫描右侧二维码添加负责人微信，备注：',
+        'apply.remarkTemplate': 'AI团队招募 + 姓名 + 国籍',
+        'apply.copyBtn': '复制备注模板',
+        'apply.copiedBtn': '已复制',
+        'apply.toast': '备注模板已复制，添加微信时粘贴并填入姓名与国籍即可。',
+        'apply.emailLabel': '邮箱：',
+        'apply.phoneLabel': '电话：',
+        'apply.qrTitle': '负责人微信二维码',
+
+        'footer.disclaimer': '项目具体工作安排、参与要求及支持政策以团队实际通知为准。',
+        'footer.hostLabel': '主办团队：',
+        'footer.hostVal': '国青汇项目团队',
+        'footer.targetLabel': '招募对象：',
+        'footer.targetVal': '黑龙江大学在读国际学生',
+        'footer.formLabel': '招募形式：',
+        'footer.formVal': '团队成员招募',
+        'footer.emailLabel': '邮箱：',
+        'footer.phoneLabel': '电话：',
+        'footer.langTip': '中文 / English / Русский'
+      },
+
+      en: {
+        _title: 'Join Mate Guoqinghui AI Innovation Team · HLJU',
+        _htmlLang: 'en',
+        'brand.name': 'Mate Guoqinghui',
+        'nav.about': 'About',
+        'nav.looking': 'Roles',
+        'nav.do': 'Work',
+        'nav.gain': 'Benefits',
+        'nav.expect': 'Criteria',
+        'nav.apply': 'Apply',
+
+        'hero.title': 'Turn AI ideas into real campus products.',
+        'hero.sub': 'Guoqinghui AI Innovation Team invites international students who care about AI, digital products, and practical teamwork to build together.',
+        'hero.audience': 'Open to international students at Heilongjiang University',
+        'hero.cta': 'Join the team',
+
+        'about.title': 'About Mate Guoqinghui',
+        'about.whoTitle': 'Who we are',
+        'about.p1': 'Mate Guoqinghui is a WeChat mini-program dedicated to international students in China, focused on connecting students with real internship and career opportunities.',
+        'about.p2': 'Through language salons, peer tutoring, campus events, and everyday student services, the platform bridges cultural gaps and helps international students adapt to and feel at home in China.',
+        'about.highlight': 'Connecting real opportunities and bridging cultures so every international student in China can belong and grow.',
+        'about.dir1': 'Internship and career connections',
+        'about.dir2': 'Bridging cultural gaps and exchange',
+        'about.dir3': 'Campus and daily life adaptation in China',
+        'about.dir4': 'International youth community building',
+
+        'looking.title': 'Who we are looking for',
+        'looking.desc': 'Students who are curious about AI, eager to test new tools, and ready to put ideas into practice. We especially welcome international students with cross-cultural and multilingual backgrounds.',
+        'looking.f1Title': 'AI tools and workflows',
+        'looking.f1Desc': 'Familiar with or eager to learn ChatGPT, Claude, Gemini, Codex, and practical AI workflows.',
+        'looking.f2Title': 'AI-assisted coding',
+        'looking.f2Desc': 'Interested in code generation, AI coding assistants, and faster software development methods.',
+        'looking.f3Title': 'AI product exploration',
+        'looking.f3Desc': 'Curious about applying AI to campus life, study tools, and international student services.',
+        'looking.f4Title': 'Testing and tech research',
+        'looking.f4Desc': 'Proactive in testing new tools, evaluating features, spotting friction, and suggesting fixes.',
+        'looking.f5Title': 'International collaboration',
+        'looking.f5Desc': 'Bringing international student perspectives to product discussions, multilingual flows, and everyday usability.',
+        'looking.welcomeTitle': 'We especially welcome',
+        'looking.w1': 'Students with cross-cultural experience who understand communication styles across China and abroad;',
+        'looking.w2': 'Multilingual students fluent in Chinese, English, Russian, Korean, Japanese, or other languages;',
+        'looking.w3': 'Students with experience in AI tools, coding, design, or internet products.',
+        'looking.reassureText': 'You do not need to be a technical expert yet. Curiosity, learning speed, and willingness to build matter most.',
+
+        'do.title': 'What you will do',
+        'do.desc': 'You will contribute directly to live Guoqinghui projects rather than watching from the sidelines.',
+        'do.c1Title': 'AI technology exploration',
+        'do.c1i1': 'Explore and evaluate new AI tools;',
+        'do.c1i2': 'Test capabilities and real output quality across AI products;',
+        'do.c1i3': 'Find practical ways to apply AI inside live platform workflows.',
+        'do.c2Title': 'AI product practice',
+        'do.c2i1': 'Help explore smart features such as an AI campus assistant;',
+        'do.c2i2': 'Support feature testing and user experience refinement;',
+        'do.c2i3': 'Join product discussions and solution design.',
+        'do.c3Title': 'Tech collaboration and innovation',
+        'do.c3i1': 'Research AI-assisted development methods with teammates;',
+        'do.c3i2': 'Take part in digital product ideation and prototyping;',
+        'do.c3i3': 'Turn ideas into shipped project outcomes.',
+        'do.c4Title': 'International product building',
+        'do.c4i1': 'Share suggestions grounded in real international student needs;',
+        'do.c4i2': 'Improve multilingual product experiences;',
+        'do.c4i3': 'Help the team understand user habits across cultures.',
+
+        'gain.title': 'What you will gain',
+        'gain.desc': 'More than a team title, this is a practical experience designed for real growth.',
+        'gain.g1Title': 'Hands-on AI skills',
+        'gain.g1Desc': 'Work with modern AI tools and learn AI-assisted development, product design, and technical execution on real projects.',
+        'gain.g2Title': 'Real startup experience',
+        'gain.g2Desc': 'Join an active campus digital venture and see how a product moves from concept and planning to launch.',
+        'gain.g3Title': 'International teamwork',
+        'gain.g3Desc': 'Collaborate with Chinese and international peers to build cross-cultural communication and project execution skills.',
+        'gain.g4Title': 'Internship and credit support',
+        'gain.g4Desc': 'Eligible students who meet university rules and project standards may apply for internship verification and academic credit recognition.',
+        'gain.g5Title': 'Project certificate',
+        'gain.g5Desc': 'Qualified members receive an official project participation or practical experience certificate based on actual contribution.',
+        'gain.g6Title': 'China startup ecosystem',
+        'gain.g6Desc': 'Work inside a local Chinese venture, understand China’s digital economy and AI landscape, and gain firsthand startup experience.',
+        'gain.g6Extra': 'For students considering launching a startup in China later, our team also shares policy guidance and application channel info.',
+        'gain.note': 'Note: Academic credits, internship certificates, and other support follow university regulations, actual participation, and official review. Startup and visa policies follow government approvals; joining the team does not automatically confer visa eligibility.',
+
+        'expect.title': 'What we expect',
+        'expect.basicTitle': 'Basic requirements',
+        'expect.b1': 'Current international student at Heilongjiang University;',
+        'expect.b2': 'Genuine interest in AI, digital technology, or internet products;',
+        'expect.b3': 'Working communication ability in Chinese or English;',
+        'expect.b4': 'Responsible, proactive learner who enjoys team collaboration;',
+        'expect.b5': 'Able to commit consistent time to project work.',
+        'expect.bonusTitle': 'Helpful extras',
+        'expect.p1': 'Experience with ChatGPT, Claude, Gemini, or similar AI tools;',
+        'expect.p2': 'Familiarity with AI-assisted coding or automation tools;',
+        'expect.p3': 'Background in CS, software engineering, AI, or related fields;',
+        'expect.p4': 'Personal AI projects, technical work, or practical experience;',
+        'expect.p5': 'Proficiency in Chinese, English, Russian, Korean, Japanese, or other languages;',
+        'expect.p6': 'Cross-cultural background or international exchange experience.',
+        'expect.note1': 'Your major and current skill level are never the only criteria.',
+        'expect.note2': 'Even without heavy coding experience, if you are excited about AI and ready to learn, we welcome your application.',
+
+        'team.title': 'Build something meaningful with people who care.',
+        'team.lead': 'Here, you will have the opportunity to:',
+        'team.t1': 'Work on real AI application projects',
+        'team.t2': 'Connect with peers across majors and cultures',
+        'team.t3': 'Experience real product development and startups',
+        'team.t4': 'Turn technical curiosity into finished results',
+        'team.closing': 'We are building an open, active, and creative international team.',
+
+        'apply.title': 'Your next idea could start right here.',
+        'apply.desc': 'If you care about AI and want hands-on startup experience, welcome to the Guoqinghui AI Innovation Team.',
+        'apply.targetLabel': 'Eligibility',
+        'apply.targetVal': 'International students at Heilongjiang University',
+        'apply.dirLabel': 'Directions',
+        'apply.dirVal': 'AI research, AI product practice, AI-assisted development, and international product collaboration',
+        'apply.howLabel': 'Scan the WeChat QR code on the right and include this note:',
+        'apply.remarkTemplate': 'AI团队招募 + Name + Nationality',
+        'apply.copyBtn': 'Copy note',
+        'apply.copiedBtn': 'Copied',
+        'apply.toast': 'Note template copied. Paste it when adding us on WeChat with your name and nationality.',
+        'apply.emailLabel': 'Email:',
+        'apply.phoneLabel': 'Phone:',
+        'apply.qrTitle': 'Team lead WeChat QR',
+
+        'footer.disclaimer': 'Project schedules, participation requirements, and support policies follow official team notices.',
+        'footer.hostLabel': 'Organizer: ',
+        'footer.hostVal': 'Guoqinghui Project Team',
+        'footer.targetLabel': 'Audience: ',
+        'footer.targetVal': 'HLJU international students',
+        'footer.formLabel': 'Program: ',
+        'footer.formVal': 'Team member recruitment',
+        'footer.emailLabel': 'Email: ',
+        'footer.phoneLabel': 'Phone: ',
+        'footer.langTip': '中文 / English / Русский'
+      },
+
+      ru: {
+        _title: 'Набор в AI-команду Mate Guoqinghui · ХГУ',
+        _htmlLang: 'ru',
+        'brand.name': 'Mate Гоцинхуэй',
+        'nav.about': 'О нас',
+        'nav.looking': 'Направления',
+        'nav.do': 'Задачи',
+        'nav.gain': 'Преимущества',
+        'nav.expect': 'Требования',
+        'nav.apply': 'Подать заявку',
+
+        'hero.title': 'Воплощай AI-идеи в реальные проекты кампуса.',
+        'hero.sub': 'AI-команда Guoqinghui ищет иностранных студентов, увлечённых искусственным интеллектом и цифровыми продуктами, для совместной работы над реальными задачами.',
+        'hero.audience': 'Для иностранных студентов Хэйлунцзянского университета',
+        'hero.cta': 'Присоединиться',
+
+        'about.title': 'О платформе Mate Guoqinghui',
+        'about.whoTitle': 'Кто мы?',
+        'about.p1': 'Mate Guoqinghui — мини-приложение для иностранных студентов в Китае, созданное для поиска реальных стажировок, вакансий и карьерных возможностей.',
+        'about.p2': 'Через языковые салоны, взаимообучение, кампусные события и полезные сервисы платформа помогает преодолевать культурные барьеры и комфортно адаптироваться к жизни в Китае.',
+        'about.highlight': 'Соединяем возможности и культуры, чтобы каждый иностранный студент в Китае чувствовал поддержку и уверенно развивался.',
+        'about.dir1': 'Стажировки и карьерные возможности',
+        'about.dir2': 'Преодоление культурных барьеров',
+        'about.dir3': 'Адаптация к учёбе и жизни в Китае',
+        'about.dir4': 'Международное молодёжное сообщество',
+
+        'looking.title': 'Кого мы ищем',
+        'looking.desc': 'Студентов, которым интересен ИИ, кто готов осваивать новые инструменты и воплощать идеи на практике. Мы особенно рады кандидатам с межкультурным и мультиязычным опытом.',
+        'looking.f1Title': 'AI-инструменты',
+        'looking.f1Desc': 'Знакомство или желание освоить ChatGPT, Claude, Gemini, Codex и рабочие сценарии с нейросетями.',
+        'looking.f2Title': 'AI-программирование',
+        'looking.f2Desc': 'Интерес к генерации кода, ИИ-помощникам в разработке и современным процессам создания ПО.',
+        'looking.f3Title': 'Исследование AI-продуктов',
+        'looking.f3Desc': 'Желание изучать применение ИИ в учёбе, кампусной жизни и студенческих сервисах.',
+        'looking.f4Title': 'Тестирование и аналитика',
+        'looking.f4Desc': 'Готовность активно тестировать новые инструменты, анализировать функции и предлагать улучшения.',
+        'looking.f5Title': 'Международное сотрудничество',
+        'looking.f5Desc': 'Участие в обсуждении продукта, развитии мультиязычного интерфейса и улучшении опыта иностранных студентов.',
+        'looking.welcomeTitle': 'Мы особенно приветствуем',
+        'looking.w1': 'Студентов с межкультурным опытом, понимающих особенности общения в Китае и других странах;',
+        'looking.w2': 'Студентов, владеющих несколькими языками (китайским, английским, русским, корейским, японским и др.);',
+        'looking.w3': 'Кандидатов с опытом работы с AI-инструментами, программированием, дизайном или цифровыми продуктами.',
+        'looking.reassureText': 'Тебе не нужно быть экспертом уже сейчас. Для нас важнее интерес, готовность учиться и желание действовать.',
+
+        'do.title': 'Чем ты будешь заниматься',
+        'do.desc': 'Ты станешь полноценным участником реальных проектов Guoqinghui, а не сторонним наблюдателем.',
+        'do.c1Title': 'Исследование AI-технологий',
+        'do.c1i1': 'Изучать и тестировать передовые AI-инструменты;',
+        'do.c1i2': 'Сравнивать функции и качество работы разных AI-сервисов;',
+        'do.c1i3': 'Искать практические способы применения ИИ в задачах проекта.',
+        'do.c2Title': 'Практика AI-продуктов',
+        'do.c2i1': 'Участвовать в проработке умных функций, включая AI-помощника кампуса;',
+        'do.c2i2': 'Помогать в тестировании и улучшении пользовательского опыта;',
+        'do.c2i3': 'Обсуждать и проектировать продуктовые AI-решения.',
+        'do.c3Title': 'Технологии и инновации',
+        'do.c3i1': 'Совместно изучать методы разработки с помощью ИИ;',
+        'do.c3i2': 'Участвовать в придумывании и прототипировании цифровых продуктов;',
+        'do.c3i3': 'Превращать идеи в готовые проектные результаты.',
+        'do.c4Title': 'Международный продукт',
+        'do.c4i1': 'Предлагать идеи на основе реальных потребностей иностранных студентов;',
+        'do.c4i2': 'Участвовать в улучшении мультиязычного интерфейса;',
+        'do.c4i3': 'Помогать команде понимать привычки пользователей из разных стран.',
+
+        'gain.title': 'Что ты получишь',
+        'gain.desc': 'Мы хотим, чтобы это стало не просто строчкой в резюме, а опытом с ощутимым результатом.',
+        'gain.g1Title': 'Изучение ИИ на практике',
+        'gain.g1Desc': 'Работа с современными AI-инструментами, освоение AI-разработки, продуктового дизайна и цифровых навыков на живых задачах.',
+        'gain.g2Title': 'Опыт реального стартапа',
+        'gain.g2Desc': 'Участие в развивающемся цифровом проекте от идеи и планирования до запуска готового продукта.',
+        'gain.g3Title': 'Международная команда',
+        'gain.g3Desc': 'Совместная работа с китайскими и иностранными студентами, развитие межкультурной коммуникации и проектного опыта.',
+        'gain.g4Title': 'Практика и учебные кредиты',
+        'gain.g4Desc': 'При соответствии правилам университета и требованиям проекта возможно оформление справки о практике и зачёт учебных кредитов.',
+        'gain.g5Title': 'Сертификат участника',
+        'gain.g5Desc': 'Активным участникам по итогам работы предоставляется подтверждение участия в проекте или прохождения практики.',
+        'gain.g6Title': 'Стартап-среда Китая',
+        'gain.g6Desc': 'Погружение в локальный китайский инновационный проект, знакомство с цифровой экономикой и AI-индустрией Китая.',
+        'gain.g6Extra': 'Студентам, планирующим в будущем развивать стартап в Китае, команда также подскажет информацию о мерах поддержки и каналах подачи заявок.',
+        'gain.note': 'Примечание: предоставление учебных кредитов, справок о практике и иных мер поддержки регулируется правилами университета, фактическим вкладом и результатами проверки. Предпринимательская и визовая политика определяется действующими нормами государственных органов; участие в команде не гарантирует автоматического получения визы.',
+
+        'expect.title': 'Что мы ожидаем',
+        'expect.basicTitle': 'Базовые требования',
+        'expect.b1': 'Иностранный студент Хэйлунцзянского университета;',
+        'expect.b2': 'Интерес к ИИ, цифровым технологиям или интернет-продуктам;',
+        'expect.b3': 'Уровень общения на китайском или английском языке;',
+        'expect.b4': 'Ответственность, инициативность и готовность работать в команде;',
+        'expect.b5': 'Возможность регулярно уделять время проекту.',
+        'expect.bonusTitle': 'Будет преимуществом',
+        'expect.p1': 'Опыт использования ChatGPT, Claude, Gemini и других AI-сервисов;',
+        'expect.p2': 'Знакомство с AI-программированием или инструментами автоматизации;',
+        'expect.p3': 'Обучение по направлениям IT, программной инженерии, ИИ и смежным специальностям;',
+        'expect.p4': 'Личные AI-проекты, технические работы или практический опыт;',
+        'expect.p5': 'Владение несколькими языками (китайский, английский, русский, корейский, японский и др.);',
+        'expect.p6': 'Межкультурный опыт или участие в международных проектах.',
+        'expect.note1': 'Специальность и текущий технический уровень — не единственный критерий.',
+        'expect.note2': 'Даже если у тебя пока нет большого опыта в программировании, но есть интерес к ИИ и желание учиться, мы будем рады твоей заявке.',
+
+        'team.title': 'Создавай ценные проекты вместе с единомышленниками.',
+        'team.lead': 'В нашей команде ты сможешь:',
+        'team.t1': 'Участвовать в реальных AI-проектах',
+        'team.t2': 'Общаться со студентами разных факультетов и культур',
+        'team.t3': 'Познакомиться с разработкой продуктов и стартапами',
+        'team.t4': 'Превратить интерес к технологиям в реальные результаты',
+        'team.closing': 'Мы строим открытую, активную и креативную международную команду.',
+
+        'apply.title': 'Возможно, твоя следующая идея начнётся здесь.',
+        'apply.desc': 'Если тебе интересен искусственный интеллект и хочется поучаствовать в реальном стартап-проекте, добро пожаловать в AI-команду Guoqinghui.',
+        'apply.targetLabel': 'Для кого',
+        'apply.targetVal': 'Иностранные студенты Хэйлунцзянского университета',
+        'apply.dirLabel': 'Направления',
+        'apply.dirVal': 'AI-исследования, практика AI-продуктов, AI-разработка и международный UX',
+        'apply.howLabel': 'Отсканируй QR-код WeChat справа и укажи в комментарии:',
+        'apply.remarkTemplate': 'AI团队招募 + Имя + Гражданство',
+        'apply.copyBtn': 'Скопировать',
+        'apply.copiedBtn': 'Скопировано',
+        'apply.toast': 'Шаблон скопирован. Вставь его при добавлении в WeChat, указав имя и гражданство.',
+        'apply.emailLabel': 'Почта:',
+        'apply.phoneLabel': 'Телефон:',
+        'apply.qrTitle': 'WeChat руководителя команды',
+
+        'footer.disclaimer': 'График работы, требования к участию и условия поддержки уточняются официальными уведомлениями команды.',
+        'footer.hostLabel': 'Организатор: ',
+        'footer.hostVal': 'Проектная команда Guoqinghui',
+        'footer.targetLabel': 'Аудитория: ',
+        'footer.targetVal': 'Иностранные студенты ХГУ',
+        'footer.formLabel': 'Формат: ',
+        'footer.formVal': 'Набор участников команды',
+        'footer.emailLabel': 'Почта: ',
+        'footer.phoneLabel': 'Телефон: ',
+        'footer.langTip': '中文 / English / Русский'
+      }
+    };
+
+    /* ============================================================
+       2. LANGUAGE ENGINE (?lang=ru / localStorage / instant swap)
+    ============================================================ */
+    let currentLang = 'zh';
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase();
+      if (I18N[urlLang]) return urlLang;
+      try {
+        const saved = localStorage.getItem('gqh_lang');
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+      return 'zh';
+    }
+
+    function applyLanguage(lang, animate = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const dict = I18N[lang];
+
+      const updateDOM = () => {
+        document.documentElement.lang = dict._htmlLang;
+        document.title = dict._title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+        });
+
+        if (typeof window.updateGridMotionLang === 'function') {
+          window.updateGridMotionLang(lang);
+        }
+
+        try {
+          localStorage.setItem('gqh_lang', lang);
+        } catch (e) {}
+      };
+
+      if (animate) {
+        document.body.classList.add('lang-switching');
+        setTimeout(() => {
+          updateDOM();
+          requestAnimationFrame(() => document.body.classList.remove('lang-switching'));
+        }, 100);
+      } else {
+        updateDOM();
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.lang;
+        if (target !== currentLang) {
+          applyLanguage(target, true);
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', target);
+            window.history.replaceState({}, '', url);
+          } catch (e) {}
+        }
+      });
+    });
+
+    /* ============================================================
+       3. COPY REMARK TEMPLATE + TOAST
+    ============================================================ */
+    const copyBtn = document.getElementById('copyRemarkBtn');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('remarkText').textContent.trim();
+      const labelSpan = copyBtn.querySelector('span');
+      try {
+        await copyText(text);
+        copyBtn.classList.add('is-copied');
+        labelSpan.textContent = I18N[currentLang]['apply.copiedBtn'];
+        showToast(I18N[currentLang]['apply.toast']);
+        setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          labelSpan.textContent = I18N[currentLang]['apply.copyBtn'];
+        }, 1800);
+      } catch (e) {
+        showToast(text);
+      }
+    });
+
+    /* ============================================================
+       4. HEADER SCROLL SEPARATION + ACTIVE NAV
+    ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function onScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('is-scrolled', y > 24);
+
+      let activeId = '';
+      sections.forEach((sec) => {
+        if (y >= sec.offsetTop - 160) activeId = sec.id;
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ============================================================
+       5. PIXELBLAST NATIVE CANVAS ENGINE (Hero + 08 Theater)
+    ============================================================ */
+    function initPixelBlast(canvasId, hostSelector, opts) {
+      const canvas = document.getElementById(canvasId);
+      const host = document.querySelector(hostSelector);
+      if (!canvas || !host) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cfg = Object.assign({
+        cellSize: 16,
+        pixelSize: 9,
+        palette: ['17, 118, 96', '22, 140, 114', '43, 124, 196'],
+        baseAlpha: 0.14,
+        rippleAlpha: 0.44,
+        threshold: 0.50,
+        speed: 0.50
+      }, opts || {});
+
+      let width = 0, height = 0, cols = 0, rows = 0, dpr = 1;
+      let isVisible = true;
+      let rafId = null;
+      const ripples = [];
+      let lastMoveSpawn = 0;
+      let lastX = -999, lastY = -999;
+
+      const bayer4 = [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ];
+
+      function resize() {
+        const rect = host.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(width / cfg.cellSize);
+        rows = Math.ceil(height / cfg.cellSize);
+      }
+
+      function spawnRipple(x, y, strength, maxRadius) {
+        ripples.push({
+          x, y,
+          start: performance.now(),
+          duration: strength > 0.8 ? 1300 : 880,
+          strength,
+          maxRadius
+        });
+        if (ripples.length > 10) ripples.shift();
+      }
+
+      host.addEventListener('pointermove', (e) => {
+        if (prefersReduced) return;
+        const rect = host.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const now = performance.now();
+        if (now - lastMoveSpawn > 85 && Math.hypot(x - lastX, y - lastY) > 26) {
+          spawnRipple(x, y, 0.52, 185);
+          lastMoveSpawn = now;
+          lastX = x;
+          lastY = y;
+        }
+      });
+
+      host.addEventListener('pointerdown', (e) => {
+        if (prefersReduced) return;
+        const rect = host.getBoundingClientRect();
+        spawnRipple(e.clientX - rect.left, e.clientY - rect.top, 1.0, 340);
+      });
+
+      function render(now) {
+        if (!isVisible) {
+          rafId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        const t = now * 0.001 * cfg.speed;
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          if (now - ripples[i].start > ripples[i].duration) ripples.splice(i, 1);
+        }
+
+        const halfCell = cfg.cellSize * 0.5;
+        for (let r = 0; r < rows; r++) {
+          const py = r * cfg.cellSize + halfCell;
+          const ny = r * 0.14;
+          for (let c = 0; c < cols; c++) {
+            const px = c * cfg.cellSize + halfCell;
+            const nx = c * 0.14;
+
+            const wave =
+              0.5 +
+              0.24 * Math.sin(nx * 0.9 + t * 1.1 + Math.cos(ny * 0.7 - t * 0.6)) +
+              0.16 * Math.cos(ny * 1.2 - t * 0.85 + nx * 0.45) +
+              0.10 * Math.sin((nx - ny) * 1.1 + t * 1.4);
+
+            const dither = bayer4[r & 3][c & 3] / 16;
+            const energy = wave - dither * 0.34;
+            let rippleBoost = 0;
+
+            for (let k = 0; k < ripples.length; k++) {
+              const rp = ripples[k];
+              const age = (now - rp.start) / rp.duration;
+              const radius = age * rp.maxRadius;
+              const band = Math.abs(Math.hypot(px - rp.x, py - rp.y) - radius);
+              if (band < 46) {
+                const ring = (1 - band / 46) * (1 - age) * rp.strength;
+                if (ring > rippleBoost) rippleBoost = ring;
+              }
+            }
+
+            if (energy > cfg.threshold || rippleBoost > 0.06) {
+              const baseVal = Math.max(0, (energy - cfg.threshold) / (1 - cfg.threshold));
+              const alpha = Math.min(0.65, baseVal * cfg.baseAlpha + rippleBoost * cfg.rippleAlpha);
+              if (alpha > 0.015) {
+                const colorIdx = ((c * 3 + r * 5) % 11 === 0) ? 2 : (((c + r) & 1) ? 1 : 0);
+                const rgb = cfg.palette[colorIdx] || cfg.palette[0];
+                const scale = rippleBoost > 0.12 ? 1 + rippleBoost * 0.24 : 1;
+                const size = cfg.pixelSize * scale;
+                const shift = (cfg.cellSize - size) * 0.5;
+                ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                ctx.fillRect(c * cfg.cellSize + shift, r * cfg.cellSize + shift, size, size);
+              }
+            }
+          }
+        }
+
+        if (!prefersReduced) rafId = requestAnimationFrame(render);
+      }
+
+      resize();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resize).observe(host);
+      } else {
+        window.addEventListener('resize', resize);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) rafId = requestAnimationFrame(render);
+        }, { threshold: 0.01 }).observe(host);
+      }
+
+      rafId = requestAnimationFrame(render);
+    }
+
+    /* ============================================================
+       6. GRIDMOTION MINI-PROGRAM MODULES BACKDROP (#about)
+    ============================================================ */
+    const GM_MODULES = [
+      { id: 'jobs', variant: 'emerald', zh: { title: '企业招聘', sub: '俄语商务对接 · 实习兼职机会' }, en: { title: 'Campus jobs', sub: 'Internships and bilingual roles' }, ru: { title: 'Вакансии компаний', sub: 'Стажировки и работа для студентов' } },
+      { id: 'market', variant: 'light', zh: { title: '二手物品', sub: '校园好物 · 课本数码互换' }, en: { title: 'Secondhand market', sub: 'Books, electronics and essentials' }, ru: { title: 'Барахолка кампуса', sub: 'Учебники, техника и вещи' } },
+      { id: 'tutor', variant: 'light', zh: { title: '互学辅导', sub: '一对一口语 · 跨语种学习伙伴' }, en: { title: 'Peer tutoring', sub: 'Speaking practice and study buddies' }, ru: { title: 'Взаимообучение', sub: 'Языковая практика и репетиторы' } },
+      { id: 'salon', variant: 'light', zh: { title: '语言沙龙', sub: '中英俄多语言交流活动' }, en: { title: 'Language salon', sub: 'Multilingual conversation nights' }, ru: { title: 'Языковой салон', sub: 'Разговорные клубы на трёх языках' } },
+      { id: 'art', variant: 'light', zh: { title: '艺术与文化', sub: '国际文化节 · 展览与工作坊' }, en: { title: 'Arts and culture', sub: 'Cultural nights and workshops' }, ru: { title: 'Искусство и культура', sub: 'Фестивали, выставки и встречи' } },
+      { id: 'outdoor', variant: 'light', zh: { title: '户外活动', sub: '哈尔滨城市探索 · 结伴出游' }, en: { title: 'Outdoor events', sub: 'Harbin trips and weekend hikes' }, ru: { title: 'Активный отдых', sub: 'Поездки и прогулки по Харбину' } },
+      { id: 'qa', variant: 'light', zh: { title: '问答社区', sub: '校园生活攻略 · 留学生互助' }, en: { title: 'Campus Q&A', sub: 'Student guides and peer help' }, ru: { title: 'Вопросы и ответы', sub: 'Помощь по учёбе и жизни в Китае' } },
+      { id: 'career', variant: 'emerald', zh: { title: '实习与简历投递', sub: '国际学生专属岗位 · 在线一键投递' }, en: { title: 'Internships and CV', sub: 'Student-friendly roles and direct apply' }, ru: { title: 'Стажировки и резюме', sub: 'Подбор стажировок и быстрый отклик' } },
+      { id: 'volunteer', variant: 'light', zh: { title: '志愿服务', sub: '校内外国际志愿者活动' }, en: { title: 'Volunteering', sub: 'Campus and city volunteer projects' }, ru: { title: 'Волонтёрство', sub: 'Добровольческие проекты и опыт' } },
+      { id: 'food', variant: 'light', zh: { title: '美食与餐饮聚会', sub: '各国风味分享 · 结识新伙伴' }, en: { title: 'Food and dining', sub: 'Global cuisine and dinner meetups' }, ru: { title: 'Гастро-встречи', sub: 'Кухни мира и новые знакомства' } },
+      { id: 'sports', variant: 'light', zh: { title: '体育聚会', sub: '足球、羽毛球与冰雪运动' }, en: { title: 'Sports meetup', sub: 'Football, badminton and winter sports' }, ru: { title: 'Спортивные встречи', sub: 'Футбол, бадминтон и зимний спорт' } },
+      { id: 'campus', variant: 'light', zh: { title: '学习与校园生活', sub: '选课、生活服务一站指引' }, en: { title: 'Campus life', sub: 'Courses, guides and daily essentials' }, ru: { title: 'Жизнь в кампусе', sub: 'Гид по учёбе и сервисам ХГУ' } }
+    ];
+
+    function initGridMotion() {
+      const stage = document.getElementById('gmStage');
+      const aboutSec = document.getElementById('about');
+      if (!stage || !aboutSec) return;
+
+      const rowOrders = [
+        [0, 1, 2, 3, 4, 5],
+        [7, 6, 8, 9, 10, 11],
+        [2, 7, 0, 11, 3, 1],
+        [5, 9, 6, 0, 10, 4]
+      ];
+      const rowEls = [];
+
+      function buildTile(mod, lang) {
+        const copy = mod[lang] || mod.zh;
+        const cls = mod.variant === 'emerald' ? 'gm-tile gm-tile--emerald' : 'gm-tile';
+        return `<div class="${cls}" data-gm-id="${mod.id}"><div class="gm-tile__title" data-gm-field="title">${copy.title}</div><div class="gm-tile__sub" data-gm-field="sub">${copy.sub}</div></div>`;
+      }
+
+      rowOrders.forEach((indices) => {
+        const row = document.createElement('div');
+        row.className = 'gm-row';
+        const seq = indices.concat(indices, indices, indices);
+        row.innerHTML = seq.map((idx) => buildTile(GM_MODULES[idx], currentLang)).join('');
+        stage.appendChild(row);
+        rowEls.push(row);
+      });
+
+      window.updateGridMotionLang = function (lang) {
+        stage.querySelectorAll('[data-gm-id]').forEach((tile) => {
+          const mod = GM_MODULES.find((m) => m.id === tile.getAttribute('data-gm-id'));
+          if (!mod) return;
+          const copy = mod[lang] || mod.zh;
+          const t = tile.querySelector('[data-gm-field="title"]');
+          const s = tile.querySelector('[data-gm-field="sub"]');
+          if (t) t.textContent = copy.title;
+          if (s) s.textContent = copy.sub;
+        });
+      };
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const speeds = [0.34, 0.28, 0.31, 0.26];
+      const drifts = [0, 0, 0, 0];
+      let targetMouse = 0, curMouse = 0, isVisible = true, rafId = null;
+
+      aboutSec.addEventListener('pointermove', (e) => {
+        const rect = aboutSec.getBoundingClientRect();
+        targetMouse = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      });
+      aboutSec.addEventListener('pointerleave', () => { targetMouse = 0; });
+
+      function tick() {
+        if (!isVisible) { rafId = null; return; }
+        curMouse += (targetMouse - curMouse) * 0.05;
+
+        rowEls.forEach((row, idx) => {
+          const oneSet = row.scrollWidth * 0.25;
+          if (!oneSet) return;
+          const dir = idx % 2 === 0 ? -1 : 1;
+          drifts[idx] += dir * speeds[idx];
+          const wrapped = ((drifts[idx] % oneSet) + oneSet) % oneSet - oneSet * 2;
+          const shift = curMouse * 68 * dir;
+          row.style.transform = `translate3d(${(wrapped + shift).toFixed(2)}px, 0, 0)`;
+        });
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) rafId = requestAnimationFrame(tick);
+        }, { threshold: 0.01 }).observe(aboutSec);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    /* ============================================================
+       7. SECTION 05 STICKY HORIZONTAL EMERALD MOUNTAIN-SEA PANORAMA
+    ============================================================ */
+    function initGainSunriseScroll() {
+      const section = document.getElementById('gain');
+      const runway = document.getElementById('gainRunway');
+      const viewport = document.getElementById('gainViewport');
+      const track = document.getElementById('gainTrack');
+      if (!section || !runway || !viewport || !track) return;
+
+      const els = {
+        sky0: document.getElementById('skyStop0'),
+        sky1: document.getElementById('skyStop1'),
+        sky2: document.getElementById('skyStop2'),
+        sea0: document.getElementById('seaStop0'),
+        sea1: document.getElementById('seaStop1'),
+        sunHalo0: document.getElementById('sunHalo0'),
+        sunHalo1: document.getElementById('sunHalo1'),
+        sunHalo: document.getElementById('panoSunHalo'),
+        sunDisc: document.getElementById('panoSunDisc'),
+        waterGlow: document.getElementById('panoWaterGlow'),
+        cloudHigh: document.getElementById('panoCloudHigh'),
+        cloudBank: document.getElementById('panoCloudBank'),
+        mtnFar: document.getElementById('panoMtnFar'),
+        mtnMid: document.getElementById('panoMtnMid'),
+        wavesDeep: document.getElementById('panoWavesDeep'),
+        wavesLight: document.getElementById('panoWavesLight'),
+        shoreSand: document.getElementById('panoShoreSand'),
+        shoreGreen: document.getElementById('panoShoreGreen'),
+        pineDark: document.getElementById('panoPineDark'),
+        pineLight: document.getElementById('panoPineLight'),
+        rightCape: document.getElementById('panoRightCape'),
+        rightPine: document.getElementById('panoRightPine')
+      };
+
+      const STAGES = [
+        { p: 0.00, sky0: [76, 87, 82], sky1: [104, 108, 101], sky2: [142, 126, 112], cloudHigh: [176, 170, 160], cloudBank: [152, 138, 126], mtnFar: [64, 96, 87], mtnMid: [35, 76, 64], sea0: [64, 96, 87], sea1: [40, 66, 59], wavesDeep: [31, 61, 52], wavesLight: [164, 188, 178], shoreSand: [156, 126, 92], shoreGreen: [30, 74, 58], pineDark: [20, 56, 44], pineLight: [34, 86, 68], rightCape: [26, 62, 50], sun: [255, 232, 184], sunOpacity: 0.25, title: [255, 255, 255], meta: [240, 248, 244], scrim: 0.68 },
+        { p: 0.25, sky0: [122, 178, 198], sky1: [162, 206, 212], sky2: [206, 224, 214], cloudHigh: [232, 245, 246], cloudBank: [212, 231, 230], mtnFar: [74, 138, 128], mtnMid: [34, 114, 96], sea0: [78, 152, 160], sea1: [48, 118, 122], wavesDeep: [42, 106, 108], wavesLight: [208, 238, 238], shoreSand: [196, 168, 128], shoreGreen: [32, 118, 92], pineDark: [20, 92, 72], pineLight: [42, 142, 110], rightCape: [28, 104, 86], sun: [255, 245, 204], sunOpacity: 0.92, title: [54, 72, 72], meta: [34, 58, 56], scrim: 0.56 },
+        { p: 0.50, sky0: [104, 196, 238], sky1: [160, 224, 246], sky2: [212, 244, 250], cloudHigh: [255, 255, 255], cloudBank: [242, 252, 254], mtnFar: [58, 152, 138], mtnMid: [22, 124, 102], sea0: [72, 178, 204], sea1: [44, 138, 162], wavesDeep: [36, 122, 142], wavesLight: [226, 250, 255], shoreSand: [214, 188, 142], shoreGreen: [24, 132, 102], pineDark: [16, 102, 78], pineLight: [38, 156, 122], rightCape: [20, 114, 92], sun: [255, 252, 236], sunOpacity: 1.0, title: [18, 34, 30], meta: [24, 58, 52], scrim: 0.54 },
+        { p: 0.75, sky0: [112, 118, 118], sky1: [138, 134, 128], sky2: [168, 148, 132], cloudHigh: [186, 176, 168], cloudBank: [166, 150, 138], mtnFar: [74, 102, 92], mtnMid: [44, 82, 68], sea0: [72, 100, 92], sea1: [48, 72, 64], wavesDeep: [38, 62, 54], wavesLight: [176, 186, 178], shoreSand: [164, 130, 92], shoreGreen: [34, 78, 62], pineDark: [24, 58, 46], pineLight: [42, 88, 70], rightCape: [32, 66, 54], sun: [246, 212, 126], sunOpacity: 0.90, title: [224, 230, 226], meta: [236, 242, 238], scrim: 0.64 },
+        { p: 1.00, sky0: [98, 56, 32], sky1: [128, 68, 36], sky2: [164, 86, 44], cloudHigh: [176, 98, 52], cloudBank: [152, 78, 40], mtnFar: [76, 56, 38], mtnMid: [50, 44, 30], sea0: [78, 60, 40], sea1: [48, 40, 28], wavesDeep: [40, 34, 24], wavesLight: [204, 142, 84], shoreSand: [152, 92, 48], shoreGreen: [44, 48, 30], pineDark: [32, 36, 24], pineLight: [56, 54, 34], rightCape: [38, 36, 24], sun: [255, 182, 82], sunOpacity: 0.32, title: [255, 255, 255], meta: [252, 238, 224], scrim: 0.72 }
+      ];
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const lerpRGB = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
+
+      let maxScrollX = 0;
+      let isDesktop = window.innerWidth > 768;
+      let targetP = 0, curP = 0, rafId = null;
+
+      function renderDayCycle(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        let s0 = STAGES[0], s1 = STAGES[STAGES.length - 1];
+        for (let i = 0; i < STAGES.length - 1; i++) {
+          if (clamped >= STAGES[i].p && clamped <= STAGES[i + 1].p) {
+            s0 = STAGES[i];
+            s1 = STAGES[i + 1];
+            break;
+          }
+        }
+        const t = (clamped - s0.p) / Math.max(0.0001, s1.p - s0.p);
+
+        els.sky0.setAttribute('stop-color', lerpRGB(s0.sky0, s1.sky0, t));
+        els.sky1.setAttribute('stop-color', lerpRGB(s0.sky1, s1.sky1, t));
+        els.sky2.setAttribute('stop-color', lerpRGB(s0.sky2, s1.sky2, t));
+        els.sea0.setAttribute('stop-color', lerpRGB(s0.sea0, s1.sea0, t));
+        els.sea1.setAttribute('stop-color', lerpRGB(s0.sea1, s1.sea1, t));
+
+        els.cloudHigh.setAttribute('fill', lerpRGB(s0.cloudHigh, s1.cloudHigh, t));
+        els.cloudBank.setAttribute('fill', lerpRGB(s0.cloudBank, s1.cloudBank, t));
+        els.mtnFar.setAttribute('fill', lerpRGB(s0.mtnFar, s1.mtnFar, t));
+        els.mtnMid.setAttribute('fill', lerpRGB(s0.mtnMid, s1.mtnMid, t));
+        els.wavesDeep.setAttribute('fill', lerpRGB(s0.wavesDeep, s1.wavesDeep, t));
+        els.wavesLight.setAttribute('stroke', lerpRGB(s0.wavesLight, s1.wavesLight, t));
+        els.shoreSand.setAttribute('fill', lerpRGB(s0.shoreSand, s1.shoreSand, t));
+        els.shoreGreen.setAttribute('fill', lerpRGB(s0.shoreGreen, s1.shoreGreen, t));
+        els.pineDark.setAttribute('fill', lerpRGB(s0.pineDark, s1.pineDark, t));
+        els.pineLight.setAttribute('fill', lerpRGB(s0.pineLight, s1.pineLight, t));
+        els.rightCape.setAttribute('fill', lerpRGB(s0.rightCape, s1.rightCape, t));
+        els.rightPine.setAttribute('fill', lerpRGB(s0.pineDark, s1.pineDark, t));
+
+        const sunX = 240 + clamped * 1920;
+        const sunY = 342 - Math.sin(clamped * Math.PI) * 238;
+        const sunColor = lerpRGB(s0.sun, s1.sun, t);
+        const sunAlpha = lerp(s0.sunOpacity, s1.sunOpacity, t);
+
+        els.sunDisc.setAttribute('cx', sunX.toFixed(1));
+        els.sunDisc.setAttribute('cy', sunY.toFixed(1));
+        els.sunDisc.setAttribute('fill', sunColor);
+        els.sunDisc.setAttribute('opacity', sunAlpha.toFixed(3));
+
+        els.sunHalo.setAttribute('cx', sunX.toFixed(1));
+        els.sunHalo.setAttribute('cy', sunY.toFixed(1));
+        els.sunHalo.setAttribute('opacity', (sunAlpha * 0.92).toFixed(3));
+        els.sunHalo0.setAttribute('stop-color', sunColor);
+        els.sunHalo1.setAttribute('stop-color', sunColor);
+
+        els.waterGlow.setAttribute('cx', sunX.toFixed(1));
+        els.waterGlow.setAttribute('fill', sunColor);
+        els.waterGlow.setAttribute('opacity', (sunAlpha * 0.32).toFixed(3));
+
+        section.style.setProperty('--gain-title-color', lerpRGB(s0.title, s1.title, t));
+        section.style.setProperty('--gain-meta-color', lerpRGB(s0.meta, s1.meta, t));
+        section.style.setProperty('--gain-scrim-alpha', lerp(s0.scrim, s1.scrim, t).toFixed(3));
+      }
+
+      function measureRunway() {
+        isDesktop = window.innerWidth > 768;
+        if (!isDesktop) {
+          runway.style.height = 'auto';
+          track.style.transform = '';
+          maxScrollX = 0;
+          return;
+        }
+        maxScrollX = Math.max(0, track.scrollWidth - viewport.clientWidth);
+        runway.style.height = `${Math.round(window.innerHeight + Math.max(560, maxScrollX * 1.12))}px`;
+        computeScrollTarget();
+      }
+
+      function computeScrollTarget() {
+        if (!isDesktop) return;
+        const rect = runway.getBoundingClientRect();
+        const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+        targetP = Math.max(0, Math.min(1, -rect.top / scrollable));
+        if (!rafId) rafId = requestAnimationFrame(animateScroll);
+      }
+
+      function animateScroll() {
+        const diff = targetP - curP;
+        curP = Math.abs(diff) > 0.0005 ? curP + diff * 0.15 : targetP;
+        if (isDesktop) {
+          track.style.transform = `translate3d(${(-curP * maxScrollX).toFixed(2)}px, 0, 0)`;
+        }
+        renderDayCycle(curP);
+        rafId = Math.abs(targetP - curP) > 0.0005 ? requestAnimationFrame(animateScroll) : null;
+      }
+
+      window.addEventListener('scroll', computeScrollTarget, { passive: true });
+      window.addEventListener('resize', measureRunway);
+
+      viewport.addEventListener('scroll', () => {
+        if (isDesktop) return;
+        const maxM = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+        curP = Math.max(0, Math.min(1, viewport.scrollLeft / maxM));
+        targetP = curP;
+        renderDayCycle(curP);
+      }, { passive: true });
+
+      measureRunway();
+      renderDayCycle(0);
+    }
+
+    /* ============================================================
+       8. REAL GRAVITY DAMPED PENDULUM TELEPHONE ENGINE
+          ODE: d²θ/dt² = -(g / L) * sin(θ) - c * dθ/dt
+    ============================================================ */
+    function initPendulumPhone() {
+      const rig = document.getElementById('pendulumRig');
+      const theater = document.getElementById('contactTheater');
+      if (!rig || !theater) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const gOverL = 13.8;
+      const damping = 0.36;
+      const maxAngle = 1.12;
+
+      let theta = 0, omega = 0;
+      let isDragging = false, pointerId = null, dragMoved = false;
+      let lastPointerTime = 0, lastDragAngle = 0, lastFrameTime = 0;
+      let rafId = null, hasInitialSwung = false, lastHoverX = null;
+
+      function applyTransform() {
+        const deg = (theta * 180) / Math.PI;
+        const stretch = 1 + Math.min(0.032, omega * omega * 0.0018);
+        rig.style.transform = `rotate(${deg.toFixed(3)}deg) scaleY(${stretch.toFixed(4)})`;
+      }
+
+      function step(now) {
+        if (!lastFrameTime) lastFrameTime = now;
+        const dt = Math.min(0.032, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (!isDragging) {
+          const alpha = -gOverL * Math.sin(theta) - damping * omega;
+          omega += alpha * dt;
+          theta += omega * dt;
+          applyTransform();
+
+          if (Math.abs(theta) < 0.0018 && Math.abs(omega) < 0.0025) {
+            theta = 0;
+            omega = 0;
+            applyTransform();
+            rafId = null;
+            lastFrameTime = 0;
+            return;
+          }
+        } else {
+          applyTransform();
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      function wake() {
+        if (!rafId) {
+          lastFrameTime = performance.now();
+          rafId = requestAnimationFrame(step);
+        }
+      }
+
+      function getAngleFromPointer(clientX, clientY) {
+        const anchorRect = rig.parentElement.getBoundingClientRect();
+        const dx = clientX - anchorRect.left;
+        const dy = Math.max(24, clientY - anchorRect.top);
+        return Math.max(-maxAngle, Math.min(maxAngle, -Math.atan2(dx, dy)));
+      }
+
+      rig.addEventListener('pointerenter', (e) => { lastHoverX = e.clientX; });
+
+      rig.addEventListener('pointermove', (e) => {
+        if (isDragging && e.pointerId === pointerId) {
+          const now = performance.now();
+          const nextAngle = getAngleFromPointer(e.clientX, e.clientY);
+          const dt = Math.max(0.008, (now - lastPointerTime) / 1000);
+          if (Math.abs(nextAngle - theta) > 0.015) dragMoved = true;
+          omega = Math.max(-5.5, Math.min(5.5, ((nextAngle - lastDragAngle) / dt) * 0.45));
+          theta = nextAngle;
+          lastDragAngle = nextAngle;
+          lastPointerTime = now;
+          wake();
+          return;
+        }
+        if (!isDragging && lastHoverX !== null) {
+          const vx = e.clientX - lastHoverX;
+          lastHoverX = e.clientX;
+          if (Math.abs(vx) > 2.5) {
+            omega += Math.max(-0.55, Math.min(0.55, -vx * 0.032));
+            wake();
+          }
+        }
+      });
+
+      rig.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        dragMoved = false;
+        pointerId = e.pointerId;
+        rig.classList.add('is-dragging');
+        if (rig.setPointerCapture) rig.setPointerCapture(pointerId);
+        const angle = getAngleFromPointer(e.clientX, e.clientY);
+        lastDragAngle = theta;
+        lastPointerTime = performance.now();
+        theta = theta * 0.4 + angle * 0.6;
+        omega = 0;
+        wake();
+      });
+
+      function releaseDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        rig.classList.remove('is-dragging');
+        if (!dragMoved) omega += (theta >= 0 ? -1 : 1) * 2.75;
+        wake();
+      }
+
+      rig.addEventListener('pointerup', releaseDrag);
+      rig.addEventListener('pointercancel', releaseDrag);
+
+      rig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          omega += (theta >= 0 ? -2.8 : 2.8);
+          wake();
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting && !hasInitialSwung) {
+            hasInitialSwung = true;
+            theta = 0.56;
+            omega = 0;
+            wake();
+          }
+        }, { threshold: 0.28 }).observe(theater);
+      } else {
+        theta = 0.56;
+        wake();
+      }
+    }
+
+    /* ============================================================
+       9. INIT
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initGridMotion();
+      initGainSunriseScroll();
+      initPendulumPhone();
+      applyLanguage(detectInitialLang(), false);
+      onScroll();
+
+      initPixelBlast('heroPixelBlast', '#heroSection', {
+        cellSize: 16,
+        pixelSize: 9,
+        palette: ['17, 118, 96', '22, 140, 114', '43, 124, 196'],
+        baseAlpha: 0.14,
+        rippleAlpha: 0.46,
+        threshold: 0.50,
+        speed: 0.48
+      });
+
+      initPixelBlast('applyPixelBlast', '#contactTheater', {
+        cellSize: 15,
+        pixelSize: 8,
+        palette: ['91, 227, 106', '139, 236, 196', '255, 255, 255'],
+        baseAlpha: 0.12,
+        rippleAlpha: 0.42,
+        threshold: 0.54,
+        speed: 0.48
+      });
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReduced && typeof window.anime === 'function') {
+        window.anime({
+          targets: '[data-hero-anim]',
+          translateY: [20, 0],
+          opacity: [0, 1],
+          duration: 680,
+          delay: window.anime.stagger(75, { start: 40 }),
+          easing: 'easeOutExpo'
+        });
+      }
+
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-ready');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+
+        setTimeout(() => {
+          revealEls.forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+              el.classList.add('is-revealed');
+            }
+          });
+        }, 800);
+      }
+    });
+  </script>
+</body>
+</html>
