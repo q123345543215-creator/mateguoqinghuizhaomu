@@ -838,6 +838,85 @@
       line-height: 1.75;
     }
 
+    /* Mobile-only 6-dot progress indicator for Section 05 swipe carousel */
+    .gain-mobile-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .gain-mobile-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(18, 29, 25, 0.22);
+      cursor: pointer;
+      transition: width 0.22s var(--ease-out), background-color 0.22s var(--ease-out);
+    }
+
+    .gain-mobile-dot.is-active {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    /* Mobile-only Floating Bottom Quick-Apply Bar (auto-hides on Hero & Apply section) */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 6px 6px 6px 18px;
+      box-shadow: 0 12px 32px rgba(13, 32, 27, 0.14);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+
+    .mobile-dock.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-dock__text {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-dock__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* ============================================================
        06. WHAT WE EXPECT — Clean Two-Column Hairline Comparison
     ============================================================ */
@@ -1415,23 +1494,128 @@
 
     @media (max-width: 768px) {
       section {
-        padding: 64px 0;
+        padding: 56px 0;
       }
       .container,
       .hero-inner {
-        padding: 0 20px;
+        padding: 0 18px;
       }
+
+      /* Compact single-line mobile header (fits 360px screens even in Russian) */
+      .site-header {
+        padding: 12px 0;
+      }
+      .site-header.is-scrolled {
+        padding: 9px 0;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+        min-width: 0;
+      }
+      .brand__logo {
+        width: 28px;
+        height: 28px;
+      }
+      .brand__wordmark {
+        font-size: 0.98rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .lang-toggle {
+        padding: 2px;
+      }
+      .lang-btn {
+        padding: 4px 9px;
+        font-size: 0.8125rem;
+      }
+
+      /* Crisp WeChat-calibrated Hero (static CSS dot-grid replaces heavy canvas loop on mobile) */
       .hero {
-        min-height: 82dvh;
-        padding: 112px 0 64px;
+        min-height: 76svh;
+        padding: 96px 0 56px;
+        background:
+          radial-gradient(circle, rgba(17, 118, 96, 0.14) 1px, transparent 1px),
+          radial-gradient(ellipse 85% 55% at 50% 12%, rgba(17, 118, 96, 0.10), transparent 72%),
+          var(--bg-canvas);
+        background-size: 24px 24px, 100% 100%, 100% 100%;
       }
+      .pixel-blast-canvas {
+        display: none;
+      }
+      .hero-title {
+        font-size: clamp(2.15rem, 8.6vw, 3.1rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+        max-width: 14ch;
+      }
+      .hero-sub {
+        margin-bottom: 12px;
+      }
+      .hero-audience {
+        margin-bottom: 26px;
+      }
+      .btn-primary {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 28px;
+      }
+
+      /* Section 02 mobile: lightweight pure-CSS marquee backdrop (60fps, zero blur jank) */
       .about-section {
-        padding: 72px 0;
+        padding: 64px 0;
+      }
+      .gm-stage {
+        width: 180%;
+        gap: 12px;
+        opacity: 0.52;
+      }
+      .gm-row:nth-child(n+3) {
+        display: none;
+      }
+      .gm-row:nth-child(1) {
+        animation: mobileMarqueeL 36s linear infinite;
+      }
+      .gm-row:nth-child(2) {
+        animation: mobileMarqueeR 42s linear infinite;
+      }
+      @keyframes mobileMarqueeL {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-25%, 0, 0); }
+      }
+      @keyframes mobileMarqueeR {
+        0% { transform: translate3d(-25%, 0, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+      }
+      .gm-tile {
+        width: 196px;
+        padding: 13px 15px;
+      }
+      .about-card {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
       .about-story {
-        padding: 26px 22px;
+        padding: 24px 20px;
       }
-      .directions-box,
+      .directions-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dir-card {
+        padding: 18px 16px;
+        gap: 14px;
+      }
+      .dir-card__icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      /* Sections 03, 04, 06, 07 clean mobile rhythm */
       .looking-grid,
       .do-row,
       .expect-cols,
@@ -1440,48 +1624,106 @@
       .footer-grid {
         grid-template-columns: 1fr;
       }
+      .looking-cell {
+        padding: 22px 18px;
+      }
       .looking-cell--span2 {
         grid-column: span 1;
       }
+      .welcome-split {
+        gap: 24px;
+        padding-top: 28px;
+      }
       .do-row {
-        gap: 14px;
-        padding: 24px 0;
+        gap: 12px;
+        padding: 22px 0;
       }
       .expect-col,
       .expect-col + .expect-col {
-        padding: 28px 0;
+        padding: 24px 0;
         border-left: none;
       }
       .expect-col + .expect-col {
         border-top: 1px solid var(--line);
       }
+      .team-band {
+        padding: 60px 0;
+      }
       .team-point,
       .team-point + .team-point {
-        padding: 18px 0;
+        padding: 16px 0;
         border-left: none;
       }
+
+      /* Section 08 Mobile Theater + QR-First WeChat Conversion Deck */
+      .apply-section {
+        padding: 56px 0 72px;
+      }
       .contact-theater {
-        border-radius: 0 0 40px 40px;
-        padding: 56px 16px 176px;
+        border-radius: 0 0 36px 36px;
+        padding: 48px 16px 156px;
+        background:
+          radial-gradient(circle, rgba(139, 236, 196, 0.10) 1px, transparent 1px),
+          linear-gradient(160deg, #0D201B 0%, #102B24 52%, #0B1B17 100%);
+        background-size: 22px 22px, 100% 100%;
+      }
+      .contact-big-word {
+        font-size: clamp(3.6rem, 16vw, 5.2rem);
+      }
+      .word-sticker--wechat {
+        left: -2%;
+        bottom: -18%;
+      }
+      .word-sticker--pin {
+        right: -1%;
+        bottom: -18%;
+      }
+      .pendulum-rig {
+        height: 150px;
+      }
+      .pendulum-svg {
+        height: 150px;
       }
       .apply-shell {
-        border-radius: 24px;
+        border-radius: 22px;
       }
       .apply-lower {
-        padding: 32px 22px 36px;
+        padding: 28px 20px 32px;
+        gap: 28px;
+      }
+      /* On phone, lift WeChat QR code above details so long-press scanning is immediate */
+      .qr-column {
+        order: -1;
+        padding-top: 0;
+        padding-bottom: 24px;
+        border-top: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .qr-frame {
+        width: 210px;
+        height: 256px;
       }
       .remark-bar {
         flex-direction: column;
         align-items: stretch;
         padding: 12px;
+        gap: 10px;
       }
       .copy-btn {
         justify-content: center;
+        min-height: 44px;
+      }
+      .contact-direct {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .contact-direct__item a {
+        padding: 4px 0;
       }
 
-      /* Mobile Sunrise-to-Sunset Horizontal Touch Swipe */
+      /* Mobile Sunrise-to-Sunset Horizontal Swipe Carousel with Peek + 6 Dots */
       .gain-section {
-        padding: 56px 0 64px;
+        padding: 52px 0 56px;
       }
       .gain-runway {
         height: auto !important;
@@ -1499,23 +1741,46 @@
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding: 6px 0 18px;
+        padding: 6px 0 14px;
       }
       .gain-viewport::-webkit-scrollbar {
         display: none;
       }
       .gain-track {
         transform: none !important;
-        padding-left: 20px;
-        padding-right: 20px;
-        gap: 16px;
+        padding-left: 18px;
+        padding-right: 18px;
+        gap: 14px;
       }
       .gain-pano-card {
-        width: 82vw;
-        max-width: 340px;
-        height: 432px;
-        min-height: 416px;
-        scroll-snap-align: center;
+        width: 78vw;
+        max-width: 324px;
+        height: 416px;
+        min-height: 400px;
+        scroll-snap-align: start;
+      }
+      .gain-pano-top {
+        padding: 24px 22px 0;
+      }
+      .gain-pano-bottom {
+        padding: 36px 22px 22px;
+      }
+      .gain-mobile-dots {
+        display: flex;
+      }
+
+      /* Show floating mobile dock & give footer extra bottom safe clearance */
+      .mobile-dock {
+        display: flex;
+      }
+      .site-footer {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .directions-box {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1970,6 +2235,15 @@
         </div>
       </div>
 
+      <div class="gain-mobile-dots" id="gainMobileDots" aria-label="Card indicators">
+        <button type="button" class="gain-mobile-dot is-active" data-idx="0" aria-label="01"></button>
+        <button type="button" class="gain-mobile-dot" data-idx="1" aria-label="02"></button>
+        <button type="button" class="gain-mobile-dot" data-idx="2" aria-label="03"></button>
+        <button type="button" class="gain-mobile-dot" data-idx="3" aria-label="04"></button>
+        <button type="button" class="gain-mobile-dot" data-idx="4" aria-label="05"></button>
+        <button type="button" class="gain-mobile-dot" data-idx="5" aria-label="06"></button>
+      </div>
+
       <div class="container">
         <p class="gain-footnote" data-reveal data-i18n="gain.note">
           注：学分、实习实践证明及其他支持均以学校规定、实际参与情况和相关审核结果为准。创业及签证政策以主管部门现行规定和审批结果为准，加入团队不代表自动获得签证资格。
@@ -2218,6 +2492,12 @@
     </div>
   </footer>
 
+  <!-- Mobile-only Floating Bottom Quick-Apply Dock -->
+  <div class="mobile-dock" id="mobileDock">
+    <span class="mobile-dock__text" data-i18n="dock.text">国青汇 AI 创新团队招募</span>
+    <a href="#apply" class="mobile-dock__btn" data-i18n="dock.btn">扫码加入</a>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -2357,7 +2637,9 @@
         'footer.formVal': '团队成员招募',
         'footer.emailLabel': '邮箱：',
         'footer.phoneLabel': '电话：',
-        'footer.langTip': '中文 / English / Русский'
+        'footer.langTip': '中文 / English / Русский',
+        'dock.text': '国青汇 AI 创新团队',
+        'dock.btn': '扫码加入'
       },
 
       en: {
@@ -2489,7 +2771,9 @@
         'footer.formVal': 'Team member recruitment',
         'footer.emailLabel': 'Email: ',
         'footer.phoneLabel': 'Phone: ',
-        'footer.langTip': '中文 / English / Русский'
+        'footer.langTip': '中文 / English / Русский',
+        'dock.text': 'Guoqinghui AI Team',
+        'dock.btn': 'Apply now'
       },
 
       ru: {
@@ -2621,7 +2905,9 @@
         'footer.formVal': 'Набор участников команды',
         'footer.emailLabel': 'Почта: ',
         'footer.phoneLabel': 'Телефон: ',
-        'footer.langTip': '中文 / English / Русский'
+        'footer.langTip': '中文 / English / Русский',
+        'dock.text': 'AI-команда Guoqinghui',
+        'dock.btn': 'Подать заявку'
       }
     };
 
@@ -2975,6 +3261,8 @@
       };
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // On mobile (<=768px), pure-CSS marquee handles the 2 lightweight rows at 60fps
+      if (window.innerWidth <= 768) return;
 
       const speeds = [0.34, 0.28, 0.31, 0.26];
       const drifts = [0, 0, 0, 0];
@@ -3153,12 +3441,33 @@
       window.addEventListener('scroll', computeScrollTarget, { passive: true });
       window.addEventListener('resize', measureRunway);
 
+      // Mobile native horizontal touch-swipe + clickable 6-dot sync
+      const mobileDots = Array.from(document.querySelectorAll('#gainMobileDots .gain-mobile-dot'));
+      const gainCards = Array.from(track.querySelectorAll('.gain-pano-card'));
+
+      function syncMobileDots(p) {
+        if (!mobileDots.length) return;
+        const activeIdx = Math.round(p * (mobileDots.length - 1));
+        mobileDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
+      }
+
+      mobileDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.idx || 0);
+          const card = gainCards[idx];
+          if (card) {
+            viewport.scrollTo({ left: Math.max(0, card.offsetLeft - 18), behavior: 'smooth' });
+          }
+        });
+      });
+
       viewport.addEventListener('scroll', () => {
         if (isDesktop) return;
         const maxM = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
         curP = Math.max(0, Math.min(1, viewport.scrollLeft / maxM));
         targetP = curP;
         renderDayCycle(curP);
+        syncMobileDots(curP);
       }, { passive: true });
 
       measureRunway();
@@ -3312,30 +3621,55 @@
       applyLanguage(detectInitialLang(), false);
       onScroll();
 
-      initPixelBlast('heroPixelBlast', '#heroSection', {
-        cellSize: 16,
-        pixelSize: 9,
-        palette: ['17, 118, 96', '22, 140, 114', '43, 124, 196'],
-        baseAlpha: 0.14,
-        rippleAlpha: 0.46,
-        threshold: 0.50,
-        speed: 0.48
-      });
+      const isMobileViewport = window.innerWidth <= 768;
 
-      initPixelBlast('applyPixelBlast', '#contactTheater', {
-        cellSize: 15,
-        pixelSize: 8,
-        palette: ['91, 227, 106', '139, 236, 196', '255, 255, 255'],
-        baseAlpha: 0.12,
-        rippleAlpha: 0.42,
-        threshold: 0.54,
-        speed: 0.48
-      });
+      // Mobile floating quick-apply dock (shows after Hero, hides cleanly at Apply section)
+      const mobileDock = document.getElementById('mobileDock');
+      const heroEl = document.getElementById('heroSection');
+      const applyEl = document.getElementById('apply');
+      if (mobileDock && heroEl && applyEl) {
+        const updateDock = () => {
+          if (window.innerWidth > 768) {
+            mobileDock.classList.remove('is-visible');
+            return;
+          }
+          const heroBottom = heroEl.getBoundingClientRect().bottom;
+          const applyTop = applyEl.getBoundingClientRect().top;
+          const shouldShow = heroBottom < 80 && applyTop > window.innerHeight * 0.72;
+          mobileDock.classList.toggle('is-visible', shouldShow);
+        };
+        window.addEventListener('scroll', updateDock, { passive: true });
+        window.addEventListener('resize', updateDock);
+        updateDock();
+      }
+
+      // Skip heavy desktop-only PixelBlast pixel loops on narrow mobile screens for 60fps battery-friendly UX
+      if (!isMobileViewport) {
+        initPixelBlast('heroPixelBlast', '#heroSection', {
+          cellSize: 16,
+          pixelSize: 9,
+          palette: ['17, 118, 96', '22, 140, 114', '43, 124, 196'],
+          baseAlpha: 0.14,
+          rippleAlpha: 0.46,
+          threshold: 0.50,
+          speed: 0.48
+        });
+
+        initPixelBlast('applyPixelBlast', '#contactTheater', {
+          cellSize: 15,
+          pixelSize: 8,
+          palette: ['91, 227, 106', '139, 236, 196', '255, 255, 255'],
+          baseAlpha: 0.12,
+          rippleAlpha: 0.42,
+          threshold: 0.54,
+          speed: 0.48
+        });
+      }
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Lenis buttery-smooth damped wheel scrolling (desktop) with native touch preserved
-      if (!prefersReduced && typeof window.Lenis === 'function') {
+      // Lenis buttery-smooth damped wheel scrolling on desktop only (native touch preserved on phones)
+      if (!isMobileViewport && !prefersReduced && typeof window.Lenis === 'function') {
         const lenis = new window.Lenis({
           duration: 1.12,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
