@@ -711,9 +711,11 @@
     }
 
     .gain-sticky {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100svh;
       min-height: 640px;
       display: flex;
       flex-direction: column;
@@ -1564,23 +1566,29 @@
         padding: 15px 28px;
       }
 
-      /* Section 02 mobile: lightweight pure-CSS marquee backdrop (60fps, zero blur jank) */
+      /* Section 02 mobile: place GridMotion showcase band cleanly BELOW the cards so nothing blocks it */
       .about-section {
-        padding: 64px 0;
+        padding: 56px 0 232px;
+      }
+      .grid-motion-bg {
+        inset: auto -10% 10px -10%;
+        height: 204px;
+        align-items: center;
       }
       .gm-stage {
-        width: 180%;
+        width: 190%;
         gap: 12px;
-        opacity: 0.52;
+        transform: rotate(-7deg) scale(1.02);
+        opacity: 0.94;
       }
       .gm-row:nth-child(n+3) {
         display: none;
       }
       .gm-row:nth-child(1) {
-        animation: mobileMarqueeL 36s linear infinite;
+        animation: mobileMarqueeL 34s linear infinite;
       }
       .gm-row:nth-child(2) {
-        animation: mobileMarqueeR 42s linear infinite;
+        animation: mobileMarqueeR 40s linear infinite;
       }
       @keyframes mobileMarqueeL {
         0% { transform: translate3d(0, 0, 0); }
@@ -1591,11 +1599,24 @@
         100% { transform: translate3d(0, 0, 0); }
       }
       .gm-tile {
-        width: 196px;
-        padding: 13px 15px;
+        width: 192px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 4px 14px rgba(13, 62, 50, 0.06);
+      }
+      .gm-tile--emerald {
+        background: rgba(17, 118, 96, 0.96);
+      }
+      .grid-motion-fade {
+        top: auto;
+        bottom: 0;
+        height: 224px;
+        background:
+          linear-gradient(90deg, var(--bg-canvas) 0%, rgba(245, 247, 244, 0) 10%, rgba(245, 247, 244, 0) 90%, var(--bg-canvas) 100%),
+          linear-gradient(180deg, var(--bg-canvas) 0%, rgba(245, 247, 244, 0) 24%, rgba(245, 247, 244, 0) 82%, var(--bg-canvas) 100%);
       }
       .about-card {
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.95);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
@@ -1721,52 +1742,50 @@
         padding: 4px 0;
       }
 
-      /* Mobile Sunrise-to-Sunset Horizontal Swipe Carousel with Peek + 6 Dots */
+      /* Mobile Sticky Vertical-to-Horizontal Sunrise-to-Sunset Carousel */
       .gain-section {
-        padding: 52px 0 56px;
-      }
-      .gain-runway {
-        height: auto !important;
+        padding: 32px 0 56px;
       }
       .gain-sticky {
-        position: relative;
-        height: auto;
-        min-height: 0;
-        padding: 0;
-        overflow: visible;
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        min-height: 560px;
+        padding: 64px 0 76px;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .gain-header-block {
+        margin-bottom: 14px;
+      }
+      .gain-header-block .section-title {
+        margin-bottom: 8px;
       }
       .gain-viewport {
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 6px 0 14px;
-      }
-      .gain-viewport::-webkit-scrollbar {
-        display: none;
+        overflow: hidden;
+        padding: 4px 0 12px;
       }
       .gain-track {
-        transform: none !important;
         padding-left: 18px;
         padding-right: 18px;
         gap: 14px;
       }
       .gain-pano-card {
         width: 78vw;
-        max-width: 324px;
-        height: 416px;
-        min-height: 400px;
-        scroll-snap-align: start;
+        max-width: 320px;
+        height: min(392px, 50svh);
+        min-height: 344px;
       }
       .gain-pano-top {
-        padding: 24px 22px 0;
+        padding: 22px 20px 0;
       }
       .gain-pano-bottom {
-        padding: 36px 22px 22px;
+        padding: 32px 20px 20px;
       }
       .gain-mobile-dots {
         display: flex;
+        margin-top: 8px;
       }
 
       /* Show floating mobile dock & give footer extra bottom safe clearance */
@@ -2232,16 +2251,16 @@
               </article>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="gain-mobile-dots" id="gainMobileDots" aria-label="Card indicators">
-        <button type="button" class="gain-mobile-dot is-active" data-idx="0" aria-label="01"></button>
-        <button type="button" class="gain-mobile-dot" data-idx="1" aria-label="02"></button>
-        <button type="button" class="gain-mobile-dot" data-idx="2" aria-label="03"></button>
-        <button type="button" class="gain-mobile-dot" data-idx="3" aria-label="04"></button>
-        <button type="button" class="gain-mobile-dot" data-idx="4" aria-label="05"></button>
-        <button type="button" class="gain-mobile-dot" data-idx="5" aria-label="06"></button>
+          <div class="gain-mobile-dots" id="gainMobileDots" aria-label="Card indicators">
+            <button type="button" class="gain-mobile-dot is-active" data-idx="0" aria-label="01"></button>
+            <button type="button" class="gain-mobile-dot" data-idx="1" aria-label="02"></button>
+            <button type="button" class="gain-mobile-dot" data-idx="2" aria-label="03"></button>
+            <button type="button" class="gain-mobile-dot" data-idx="3" aria-label="04"></button>
+            <button type="button" class="gain-mobile-dot" data-idx="4" aria-label="05"></button>
+            <button type="button" class="gain-mobile-dot" data-idx="5" aria-label="06"></button>
+          </div>
+        </div>
       </div>
 
       <div class="container">
@@ -3348,8 +3367,15 @@
       const lerpRGB = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
 
       let maxScrollX = 0;
-      let isDesktop = window.innerWidth > 768;
       let targetP = 0, curP = 0, rafId = null;
+
+      const mobileDots = Array.from(document.querySelectorAll('#gainMobileDots .gain-mobile-dot'));
+
+      function syncMobileDots(p) {
+        if (!mobileDots.length) return;
+        const activeIdx = Math.round(p * (mobileDots.length - 1));
+        mobileDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
+      }
 
       function renderDayCycle(p) {
         const clamped = Math.max(0, Math.min(1, p));
@@ -3408,20 +3434,15 @@
       }
 
       function measureRunway() {
-        isDesktop = window.innerWidth > 768;
-        if (!isDesktop) {
-          runway.style.height = 'auto';
-          track.style.transform = '';
-          maxScrollX = 0;
-          return;
-        }
+        const isMobile = window.innerWidth <= 768;
         maxScrollX = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        runway.style.height = `${Math.round(window.innerHeight + Math.max(560, maxScrollX * 1.12))}px`;
+        // Compact ratio on mobile (0.85) so 2-3 thumb swipes smoothly traverse all 6 cards
+        const scrollRatio = isMobile ? 0.85 : 1.12;
+        runway.style.height = `${Math.round(window.innerHeight + Math.max(460, maxScrollX * scrollRatio))}px`;
         computeScrollTarget();
       }
 
       function computeScrollTarget() {
-        if (!isDesktop) return;
         const rect = runway.getBoundingClientRect();
         const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
         targetP = Math.max(0, Math.min(1, -rect.top / scrollable));
@@ -3430,48 +3451,29 @@
 
       function animateScroll() {
         const diff = targetP - curP;
-        curP = Math.abs(diff) > 0.0005 ? curP + diff * 0.15 : targetP;
-        if (isDesktop) {
-          track.style.transform = `translate3d(${(-curP * maxScrollX).toFixed(2)}px, 0, 0)`;
-        }
+        curP = Math.abs(diff) > 0.0005 ? curP + diff * 0.16 : targetP;
+        track.style.transform = `translate3d(${(-curP * maxScrollX).toFixed(2)}px, 0, 0)`;
         renderDayCycle(curP);
+        syncMobileDots(curP);
         rafId = Math.abs(targetP - curP) > 0.0005 ? requestAnimationFrame(animateScroll) : null;
-      }
-
-      window.addEventListener('scroll', computeScrollTarget, { passive: true });
-      window.addEventListener('resize', measureRunway);
-
-      // Mobile native horizontal touch-swipe + clickable 6-dot sync
-      const mobileDots = Array.from(document.querySelectorAll('#gainMobileDots .gain-mobile-dot'));
-      const gainCards = Array.from(track.querySelectorAll('.gain-pano-card'));
-
-      function syncMobileDots(p) {
-        if (!mobileDots.length) return;
-        const activeIdx = Math.round(p * (mobileDots.length - 1));
-        mobileDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
       }
 
       mobileDots.forEach((dot) => {
         dot.addEventListener('click', () => {
           const idx = Number(dot.dataset.idx || 0);
-          const card = gainCards[idx];
-          if (card) {
-            viewport.scrollTo({ left: Math.max(0, card.offsetLeft - 18), behavior: 'smooth' });
-          }
+          const frac = idx / Math.max(1, mobileDots.length - 1);
+          const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+          const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: runwayTop + frac * scrollable, behavior: 'smooth' });
         });
       });
 
-      viewport.addEventListener('scroll', () => {
-        if (isDesktop) return;
-        const maxM = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-        curP = Math.max(0, Math.min(1, viewport.scrollLeft / maxM));
-        targetP = curP;
-        renderDayCycle(curP);
-        syncMobileDots(curP);
-      }, { passive: true });
+      window.addEventListener('scroll', computeScrollTarget, { passive: true });
+      window.addEventListener('resize', measureRunway);
 
       measureRunway();
       renderDayCycle(0);
+      syncMobileDots(0);
     }
 
     /* ============================================================
